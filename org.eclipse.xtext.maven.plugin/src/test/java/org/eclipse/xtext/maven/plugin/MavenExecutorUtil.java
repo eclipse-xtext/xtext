@@ -252,10 +252,6 @@ public final class MavenExecutorUtil {
 		if (environmentHome != null) {
 			return environmentHome;
 		}
-		Path found = findMaven();
-		if (found != null) {
-			return found;
-		}
 		Path wrapper = findMavenWrapper();
 		if (wrapper != null) {
 			try {
@@ -279,32 +275,6 @@ public final class MavenExecutorUtil {
 		}
 		Path libexec = candidate.resolve("libexec");
 		return isMavenHome(libexec) ? libexec : null;
-	}
-
-	static Path findMaven() {
-		String path = System.getenv("PATH");
-		if (path != null) {
-			for (String entry : path.split(File.pathSeparator)) {
-				Path executable = Path.of(entry).resolve(isWindows() ? "mvn.cmd" : "mvn");
-				if (Files.isRegularFile(executable)) {
-					try {
-						Path home = asMavenHome(executable.toRealPath().getParent().getParent());
-						if (home != null) {
-							return home;
-						}
-					} catch (IOException e) {
-						// Try the remaining candidates.
-					}
-				}
-			}
-		}
-		for (String maven : new String[] { "/opt/local/share/java/maven3", "/usr/local", "/usr", "/opt/homebrew" }) {
-			Path home = asMavenHome(Path.of(maven));
-			if (home != null) {
-				return home;
-			}
-		}
-		return null;
 	}
 
 	private static Path findMavenWrapper() {
