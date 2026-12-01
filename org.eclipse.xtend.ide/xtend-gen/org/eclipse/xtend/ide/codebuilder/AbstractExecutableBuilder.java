@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2013, 2016 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2013, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -170,20 +170,20 @@ public abstract class AbstractExecutableBuilder extends AbstractCodeBuilder {
     if (_visibility != null) {
       switch (_visibility) {
         case PRIVATE:
-          _switchResult = "methpri_obj.gif";
+          _switchResult = "methpri_obj.svg";
           break;
         case PROTECTED:
-          _switchResult = "methpro_obj.gif";
+          _switchResult = "methpro_obj.svg";
           break;
         case PUBLIC:
-          _switchResult = "methpub_obj.gif";
+          _switchResult = "methpub_obj.svg";
           break;
         default:
-          _switchResult = "methdef_obj.gif";
+          _switchResult = "methdef_obj.svg";
           break;
       }
     } else {
-      _switchResult = "methdef_obj.gif";
+      _switchResult = "methdef_obj.svg";
     }
     return _switchResult;
   }

@@ -417,7 +417,7 @@
     	  <specification
             annotationType="org.eclipse.xtext.ui.editor.defaultOccurrenceAnnotation"
             label="%OccurrenceAnnotation_label"
-            icon="/icons/obj16/searchm_obj.gif"
+            icon="/icons/obj16/searchm_obj.svg"
             textPreferenceKey="occurrenceIndication"
             textPreferenceValue="false"
             highlightPreferenceKey="occurrenceHighlighting"

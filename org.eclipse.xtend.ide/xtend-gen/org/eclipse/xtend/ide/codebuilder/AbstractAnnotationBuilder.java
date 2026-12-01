@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2013, 2016 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2013, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -21,7 +21,7 @@ public abstract class AbstractAnnotationBuilder extends AbstractCodeBuilder {
 
   @Override
   public String getImage() {
-    return "newannotation_wiz.gif";
+    return "newannotation_wiz.svg";
   }
 
   @Pure
