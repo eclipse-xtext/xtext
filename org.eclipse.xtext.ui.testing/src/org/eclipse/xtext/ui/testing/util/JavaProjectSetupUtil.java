@@ -19,6 +19,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -260,11 +263,11 @@ public class JavaProjectSetupUtil {
 		IProject project = javaProject.getProject();
 		IPath projectPath = project.getFullPath();
 		
-		deleteClasspathEntry(javaProject, projectPath);
-		
 		IFolder srcFolder = createSubFolder(project, folderName); //$NON-NLS-1$
 		IClasspathEntry srcFolderClasspathEntry = JavaCore.newSourceEntry(srcFolder.getFullPath(), getInclusionPatterns(inclusionPatterns), getExclusionPatterns(exclusionPatterns), null);
-		addToClasspath(javaProject, srcFolderClasspathEntry, build);
+		// Remove the project root entry and add the source folder atomically to avoid
+		// "Cannot nest 'p/src' inside 'p'" if the root entry is still part of the classpath.
+		updateClasspath(javaProject, Collections.singleton(projectPath), Collections.singletonList(srcFolderClasspathEntry), build);
 		return srcFolder;
 	}
 
@@ -310,17 +313,49 @@ public class JavaProjectSetupUtil {
 	 */
 	public static void addToClasspath(IJavaProject javaProject, IClasspathEntry newClassPathEntry, boolean build)
 			throws JavaModelException {
-		IClasspathEntry[] newClassPath;
-		IClasspathEntry[] classPath = javaProject.getRawClasspath();
-		for (IClasspathEntry classPathEntry : classPath) {
-			if (classPathEntry.equals(newClassPathEntry)) {
-				return;
+		updateClasspath(javaProject, Collections.emptySet(), Collections.singletonList(newClassPathEntry), build);
+	}
+
+	/**
+	 * Adds the given entries in front of the raw classpath with a single classpath update.
+	 * Entries that are already part of the classpath are not added again.
+	 * 
+	 * @since 2.46
+	 */
+	public static void addToClasspath(IJavaProject javaProject, boolean build, IClasspathEntry... newClassPathEntries)
+			throws JavaModelException {
+		updateClasspath(javaProject, Collections.emptySet(), Arrays.asList(newClassPathEntries), build);
+	}
+
+	/**
+	 * Removes the entries with the given paths and adds the given entries in front of the raw classpath
+	 * with a single classpath update, so that no intermediate classpath is ever validated.
+	 * Entries to add that are already retained in the classpath are not added again;
+	 * an entry whose path is removed may be added again.
+	 * 
+	 * @since 2.46
+	 */
+	public static void updateClasspath(IJavaProject javaProject, Collection<IPath> pathsToRemove,
+			Collection<IClasspathEntry> entriesToAdd, boolean build) throws JavaModelException {
+		IClasspathEntry[] oldClassPath = javaProject.getRawClasspath();
+		List<IClasspathEntry> oldEntries = Arrays.asList(oldClassPath);
+		List<IClasspathEntry> retainedEntries = Lists.newArrayList();
+		for (IClasspathEntry entry : oldClassPath) {
+			if (!pathsToRemove.contains(entry.getPath())) {
+				retainedEntries.add(entry);
 			}
 		}
-		newClassPath = new IClasspathEntry[classPath.length + 1];
-		System.arraycopy(classPath, 0, newClassPath, 1, classPath.length);
-		newClassPath[0] = newClassPathEntry;
-		javaProject.setRawClasspath(newClassPath, null);
+		List<IClasspathEntry> newClassPath = Lists.newArrayList();
+		for (IClasspathEntry entry : entriesToAdd) {
+			if (!retainedEntries.contains(entry) && !newClassPath.contains(entry)) {
+				newClassPath.add(entry);
+			}
+		}
+		newClassPath.addAll(retainedEntries);
+		if (newClassPath.equals(oldEntries)) {
+			return;
+		}
+		javaProject.setRawClasspath(newClassPath.toArray(new IClasspathEntry[0]), null);
 		if (build) {
 			waitForBuild();
 		}
