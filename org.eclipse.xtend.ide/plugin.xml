@@ -1030,7 +1030,7 @@
 		point="org.eclipse.debug.ui.launchShortcuts">
 		<shortcut
 			class="org.eclipse.xtext.xbase.ui.launching.JUnitPDELaunchShortcut"
-			icon="$nl$/icons/julaunchpgn.gif"
+			icon="$nl$/icons/julaunchpgn.svg"
 			id="org.eclipse.xtend.ide.launching.junitPdeShortcut"
 			label="%launcher.junit.name"
 			modes="run, debug">
@@ -1075,7 +1075,7 @@
 			class="org.eclipse.xtext.xbase.ui.launching.JavaApplicationLaunchShortcut"
 			description="%JavaLaunchShortcut.description"
 			helpContextId="org.eclipse.jdt.debug.ui.shortcut_local_java_application"
-			icon="$nl$/icons/full/etool16/java_app.gif"
+			icon="$nl$/icons/full/etool16/java_app.svg"
 			id="org.eclipse.xtend.ide.launching.localJavaShortcut"
 			label="%JavaApplicationShortcut.label"
 			modes="run, debug">
@@ -1137,7 +1137,7 @@
 		<specification
 			annotationType="org.eclipse.xtext.ui.overrideIndicator"
 			label="%OverrideIndicator.label"
-			icon="$nl$/icons/full/ovr16/over_co.gif"
+			icon="$nl$/icons/full/ovr16/over_co.svg"
 			annotationImageProvider="org.eclipse.xtend.ide.XtendExecutableExtensionFactory:org.eclipse.xtend.ide.editor.OverrideIndicatorImageProvider"
 				textPreferenceKey="overrideIndicator"
 			textPreferenceValue="false"

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2020 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2011, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -12,6 +12,8 @@ import org.eclipse.jface.action.ActionContributionItem;
 import org.eclipse.jface.action.IAction;
 import org.eclipse.jface.action.IContributionItem;
 import org.eclipse.jface.action.IToolBarManager;
+import org.eclipse.jface.resource.ImageDescriptor;
+import org.eclipse.swt.SWT;
 import org.eclipse.ui.texteditor.ITextEditorActionConstants;
 import org.eclipse.ui.texteditor.ShowWhitespaceCharactersAction;
 import org.eclipse.xtext.ui.editor.XtextEditor;
@@ -65,8 +67,9 @@ public class ShowWhitespaceCharactersActionContributor implements IActionContrib
 	public void contributeActions(XtextEditor editor) {
 		IToolBarManager toolBarManager = editor.getEditorSite().getActionBars().getToolBarManager();
 		IAction action = editor.getAction(ITextEditorActionConstants.SHOW_WHITESPACE_CHARACTERS);
-		action.setImageDescriptor(Activator.getImageDescriptor("icons/full/etool16/show_whitespace_chars.gif"));
-		action.setDisabledImageDescriptor(Activator.getImageDescriptor("icons/full/dtool16/show_whitespace_chars.gif"));
+		ImageDescriptor image = Activator.getImageDescriptor("icons/full/etool16/show_whitespace_chars.svg");
+		action.setImageDescriptor(image);
+		action.setDisabledImageDescriptor(ImageDescriptor.createWithFlags(image, SWT.IMAGE_DISABLE));
 		if (toolBarManager.find(action.getId()) == null) {
 			toolBarManager.add(new ActionContributionItemExtension(action));
 		}

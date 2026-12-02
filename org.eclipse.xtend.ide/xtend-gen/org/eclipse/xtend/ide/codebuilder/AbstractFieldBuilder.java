@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2013, 2016 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2013, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -45,20 +45,20 @@ public abstract class AbstractFieldBuilder extends AbstractCodeBuilder {
     if (_visibility != null) {
       switch (_visibility) {
         case PRIVATE:
-          _switchResult = "field_private_obj.gif";
+          _switchResult = "field_private_obj.svg";
           break;
         case PROTECTED:
-          _switchResult = "field_protected_obj.gif";
+          _switchResult = "field_protected_obj.svg";
           break;
         case PUBLIC:
-          _switchResult = "field_public_obj.gif";
+          _switchResult = "field_public_obj.svg";
           break;
         default:
-          _switchResult = "field_default_obj.gif";
+          _switchResult = "field_default_obj.svg";
           break;
       }
     } else {
-      _switchResult = "field_default_obj.gif";
+      _switchResult = "field_default_obj.svg";
     }
     return _switchResult;
   }

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2017 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2011, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -256,7 +256,7 @@ public class RenameRefactoringPopup implements IWidgetTokenKeeper, IWidgetTokenK
 	protected ToolBar addViewMenu(final Composite parent) {
 		toolBar = new ToolBar(parent, SWT.FLAT);
 		final ToolItem menuButton = new ToolItem(toolBar, SWT.PUSH, 0);
-		menuImage = Activator.getImageDescriptor("icons/elcl16/view_menu.gif").createImage();
+		menuImage = Activator.getImageDescriptor("icons/elcl16/view_menu.svg").createImage();
 		menuButton.setImage(menuImage);
 		menuButton.setToolTipText("Menu");
 		toolBar.addMouseListener(new MouseAdapter() {

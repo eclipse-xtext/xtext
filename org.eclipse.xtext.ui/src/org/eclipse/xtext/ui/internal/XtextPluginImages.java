@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008, 2016 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2008, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -47,7 +47,6 @@ public class XtextPluginImages {
 	private static final String PATH_OBJ = ICONS_PATH + "obj16/"; //$NON-NLS-1$
 	//    private static final String PATH_VIEW = ICONS_PATH + "view16/"; //$NON-NLS-1$
 	private static final String PATH_LCL = ICONS_PATH + "elcl16/"; //$NON-NLS-1$
-	private static final String PATH_LCL_DISABLED = ICONS_PATH + "dlcl16/"; //$NON-NLS-1$
 	//    private static final String PATH_TOOL = ICONS_PATH + "etool16/"; //$NON-NLS-1$
     private static final String PATH_OVR = ICONS_PATH + "ovr16/"; //$NON-NLS-1$
 	//    private static final String PATH_WIZBAN = ICONS_PATH + "wizban/"; //$NON-NLS-1$
@@ -75,7 +74,7 @@ public class XtextPluginImages {
 	public static final ImageDescriptor DESC_SERVICE_NOT_LOADED_OBJ = create(PATH_OBJ, "service_not_loaded.gif"); //$NON-NLS-1$
 	public static final ImageDescriptor DESC_LANGUAGE_OBJ = create(PATH_OBJ, "font.gif"); //$NON-NLS-1$
 	
-	public static final ImageDescriptor DESC_CORRECTION_CHANGE = create(PATH_OBJ, "correction_change.gif"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_CORRECTION_CHANGE = create(PATH_OBJ, "correction_change.svg"); //$NON-NLS-1$
 
 	public static final ImageDescriptor DESC_FIXABLE_ERROR = create(PATH_OBJ, "quickfix_error_obj.png"); //$NON-NLS-1$
 	public static final ImageDescriptor DESC_FIXABLE_WARNING = create(PATH_OBJ, "quickfix_warning_obj.png"); //$NON-NLS-1$
@@ -87,9 +86,9 @@ public class XtextPluginImages {
 	/**
 	 * OVR16
 	 */
-	public static final ImageDescriptor DESC_OVR_ERROR = create(PATH_OVR, "error_co.gif"); //$NON-NLS-1$
-	public static final ImageDescriptor DESC_OVR_WARNING =create(PATH_OVR, "warning_co.gif"); //$NON-NLS-1$
-	public static final ImageDescriptor DESC_OVR_RECURSIVE =create(PATH_OVR, "recursive_co.png"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_OVR_ERROR = create(PATH_OVR, "error_co.svg"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_OVR_WARNING =create(PATH_OVR, "warning_co.svg"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_OVR_RECURSIVE =create(PATH_OVR, "recursive_co.svg"); //$NON-NLS-1$
 
 	/**
 	 * TOOL16
@@ -98,23 +97,23 @@ public class XtextPluginImages {
 	/**
 	 * LCL
 	 */
-	public static final ImageDescriptor DESC_LINK_WITH_EDITOR = create(PATH_LCL, "synced.gif"); //$NON-NLS-1$
-	public static final ImageDescriptor DESC_ALPHAB_SORT_CO = create(PATH_LCL, "alphab_sort_co.gif"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_LINK_WITH_EDITOR = create(PATH_LCL, "synced.svg"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_ALPHAB_SORT_CO = create(PATH_LCL, "alphab_sort_co.svg"); //$NON-NLS-1$
 
-	public static final ImageDescriptor DESC_LINK_WITH_EDITOR_DISABLED = create(PATH_LCL_DISABLED, "synced.gif"); //$NON-NLS-1$
-	public static final ImageDescriptor DESC_ALPHAB_SORT_CO_DISABLED = create(PATH_LCL_DISABLED, "alphab_sort_co.gif"); //$NON-NLS-1$
+	public static final ImageDescriptor DESC_LINK_WITH_EDITOR_DISABLED = ImageDescriptor.createWithFlags(DESC_LINK_WITH_EDITOR, SWT.IMAGE_DISABLE);
+	public static final ImageDescriptor DESC_ALPHAB_SORT_CO_DISABLED = ImageDescriptor.createWithFlags(DESC_ALPHAB_SORT_CO, SWT.IMAGE_DISABLE);
 
-	public static final ImageDescriptor DESC_SEARCH_PREVIOUS = create(PATH_LCL, "prev_nav.gif");
-	public static final ImageDescriptor DESC_SEARCH_NEXT = create(PATH_LCL, "next_nav.gif");
+	public static final ImageDescriptor DESC_SEARCH_PREVIOUS = create(PATH_LCL, "prev_nav.svg");
+	public static final ImageDescriptor DESC_SEARCH_NEXT = create(PATH_LCL, "next_nav.svg");
 	
-	public static final ImageDescriptor DESC_EXPAND_ALL = create(PATH_LCL, "expandall.gif");
-	public static final ImageDescriptor DESC_COLLAPSE_ALL = create(PATH_LCL, "collapseall.gif");
+	public static final ImageDescriptor DESC_EXPAND_ALL = create(PATH_LCL, "expandall.svg");
+	public static final ImageDescriptor DESC_COLLAPSE_ALL = create(PATH_LCL, "collapseall.svg");
 	
-	public static final ImageDescriptor DESC_OPEN_DECLARATION = create(PATH_LCL, "goto_input.gif");
-	public static final ImageDescriptor DESC_OPEN_DECLARATION_DISABLED = create(PATH_LCL_DISABLED, "goto_input.gif");
+	public static final ImageDescriptor DESC_OPEN_DECLARATION = create(PATH_LCL, "goto_input.svg");
+	public static final ImageDescriptor DESC_OPEN_DECLARATION_DISABLED = ImageDescriptor.createWithFlags(DESC_OPEN_DECLARATION, SWT.IMAGE_DISABLE);
 	
-	public static final ImageDescriptor DESC_MARK_OCCURRENCES = create(PATH_LCL, "mark_occurrences.gif");
-	public static final ImageDescriptor DESC_MARK_OCCURRENCES_DISABLED = create(PATH_LCL_DISABLED, "mark_occurrences.gif");
+	public static final ImageDescriptor DESC_MARK_OCCURRENCES = create(PATH_LCL, "mark_occurrences.svg");
+	public static final ImageDescriptor DESC_MARK_OCCURRENCES_DISABLED = ImageDescriptor.createWithFlags(DESC_MARK_OCCURRENCES, SWT.IMAGE_DISABLE);
 	
 	public static final ImageDescriptor DESC_REFRESH = create(PATH_LCL, "refresh.png");
 	

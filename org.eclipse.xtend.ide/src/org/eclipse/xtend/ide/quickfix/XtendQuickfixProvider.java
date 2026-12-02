@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2019 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2011, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -612,7 +612,7 @@ public class XtendQuickfixProvider extends XbaseQuickfixProvider {
 	public void fixPackageName(final Issue issue, IssueResolutionAcceptor acceptor) {
 		if (issue.getData() != null && issue.getData().length == 1) {
 			final String expectedPackage = issue.getData()[0];
-			acceptor.accept(issue, "Change package declaration to '" + expectedPackage + "'", "Change package declaration to '" + expectedPackage + "'", "package_obj.gif",
+			acceptor.accept(issue, "Change package declaration to '" + expectedPackage + "'", "Change package declaration to '" + expectedPackage + "'", "package_obj.svg",
 					new ISemanticModification() {
 						@Override
 						public void apply(EObject element, IModificationContext context) throws Exception {
