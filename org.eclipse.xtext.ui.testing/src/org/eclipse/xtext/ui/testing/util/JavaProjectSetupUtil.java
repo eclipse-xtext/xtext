@@ -330,7 +330,8 @@ public class JavaProjectSetupUtil {
 	/**
 	 * Removes the entries with the given paths and adds the given entries in front of the raw classpath
 	 * with a single classpath update, so that no intermediate classpath is ever validated.
-	 * Entries that are already part of the classpath are not added again.
+	 * Entries to add that are already retained in the classpath are not added again;
+	 * an entry whose path is removed may be added again.
 	 * 
 	 * @since 2.46
 	 */
@@ -338,17 +339,19 @@ public class JavaProjectSetupUtil {
 			Collection<IClasspathEntry> entriesToAdd, boolean build) throws JavaModelException {
 		IClasspathEntry[] oldClassPath = javaProject.getRawClasspath();
 		List<IClasspathEntry> oldEntries = Arrays.asList(oldClassPath);
-		List<IClasspathEntry> newClassPath = Lists.newArrayList();
-		for (IClasspathEntry entry : entriesToAdd) {
-			if (!oldEntries.contains(entry) && !newClassPath.contains(entry)) {
-				newClassPath.add(entry);
-			}
-		}
+		List<IClasspathEntry> retainedEntries = Lists.newArrayList();
 		for (IClasspathEntry entry : oldClassPath) {
 			if (!pathsToRemove.contains(entry.getPath())) {
+				retainedEntries.add(entry);
+			}
+		}
+		List<IClasspathEntry> newClassPath = Lists.newArrayList();
+		for (IClasspathEntry entry : entriesToAdd) {
+			if (!retainedEntries.contains(entry) && !newClassPath.contains(entry)) {
 				newClassPath.add(entry);
 			}
 		}
+		newClassPath.addAll(retainedEntries);
 		if (newClassPath.equals(oldEntries)) {
 			return;
 		}
