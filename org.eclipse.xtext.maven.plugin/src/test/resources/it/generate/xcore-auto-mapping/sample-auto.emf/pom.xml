@@ -125,7 +125,7 @@
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
-						<version>${emf-codegen-version}</version>
+						<version>${emf-codegen-ecore-version}</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
