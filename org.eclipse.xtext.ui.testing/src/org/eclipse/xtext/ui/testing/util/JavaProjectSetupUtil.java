@@ -260,11 +260,22 @@ public class JavaProjectSetupUtil {
 		IProject project = javaProject.getProject();
 		IPath projectPath = project.getFullPath();
 		
-		deleteClasspathEntry(javaProject, projectPath);
-		
 		IFolder srcFolder = createSubFolder(project, folderName); //$NON-NLS-1$
 		IClasspathEntry srcFolderClasspathEntry = JavaCore.newSourceEntry(srcFolder.getFullPath(), getInclusionPatterns(inclusionPatterns), getExclusionPatterns(exclusionPatterns), null);
-		addToClasspath(javaProject, srcFolderClasspathEntry, build);
+		// Remove the project root entry and add the source folder in a single update.
+		// Doing it in two steps can fail with "Cannot nest 'p/src' inside 'p'" when the
+		// root entry is still (or again) part of the raw classpath at the second step.
+		List<IClasspathEntry> newClasspath = Lists.newArrayList();
+		newClasspath.add(srcFolderClasspathEntry);
+		for (IClasspathEntry entry : javaProject.getRawClasspath()) {
+			if (!projectPath.equals(entry.getPath()) && !entry.equals(srcFolderClasspathEntry)) {
+				newClasspath.add(entry);
+			}
+		}
+		javaProject.setRawClasspath(newClasspath.toArray(new IClasspathEntry[0]), null);
+		if (build) {
+			waitForBuild();
+		}
 		return srcFolder;
 	}
 
