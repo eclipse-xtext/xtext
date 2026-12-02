@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+GENERATOR_DEPENDENCIES="$ROOT/org.eclipse.xtext.xtext.generator.dependencies"
+MWE2_CLASSPATH_FILE="$(mktemp "${TMPDIR:-/tmp}/xtext-mwe2-classpath.XXXXXX")"
+MWE2_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/xtext-mwe2-work.XXXXXX")"
+
+cleanup() {
+  rm -f "$MWE2_CLASSPATH_FILE"
+  rm -rf "$MWE2_WORK_DIR"
+}
+trap cleanup EXIT
+
+WORKFLOWS=(
+  "xbase|org.eclipse.xtext.relengutil|src/org/eclipse/xtext/relengutil/GenerateAllXbase.mwe2"
+  "examples|org.eclipse.xtext.relengutil|src/org/eclipse/xtext/relengutil/GenerateAllExamples.mwe2"
+  "core-tests|org.eclipse.xtext.tests|src/org/eclipse/xtext/GenerateAllTestLanguages.mwe2"
+  "extras-tests|org.eclipse.xtext.extras.tests|src/org/eclipse/xtext/GenerateAllTestLanguages.mwe2"
+  "common-types-tests|org.eclipse.xtext.common.types.tests|src/org/eclipse/xtext/common/types/xtext/ui/GenerateTypesTestLanguages.mwe2"
+  "common-types-eclipse-tests|org.eclipse.xtext.common.types.eclipse.tests|src/org/eclipse/xtext/common/types/xtext/ui/GenerateTypesTestLanguages.mwe2"
+  "testlanguages|org.eclipse.xtext.testlanguages|src/org/eclipse/xtext/testlanguages/GenerateTestLanguages.mwe2"
+  "xbase-testlanguages|org.eclipse.xtext.xbase.testlanguages|src/org/eclipse/xtext/xbase/testlanguages/GenerateXbaseTestLanguages.mwe2"
+  "ide-testlanguages|org.eclipse.xtext.ide.tests|testlang-src/org/eclipse/xtext/ide/tests/testlanguage/GenerateTestLanguage.mwe2"
+  "builder-tests|org.eclipse.xtext.builder.tests|src/org/eclipse/xtext/builder/tests/GenerateBuilderTestLanguages.mwe2"
+  "builder-standalone-tests|org.eclipse.xtext.builder.standalone.tests|src/org/eclipse/xtext/builder/tests/GenerateBuilderTestLanguages.mwe2"
+  "ui-tests|org.eclipse.xtext.ui.tests|src/org/eclipse/xtext/ui/tests/GenerateTestLanguages.mwe2"
+  "xtext-ui-test-grammar|org.eclipse.xtext.xtext.ui.tests|generator/org/eclipse/xtext/xtext/ui/ecore2xtext/GenerateEcore2XtextTestGrammar.mwe2"
+  "xtext-ui-tests|org.eclipse.xtext.xtext.ui.tests|src/org/eclipse/xtext/xtext/ui/GenerateTestLanguages.mwe2"
+)
+
+usage() {
+  echo "Run Xtext's MWE2 language regeneration workflows."
+  echo ""
+  echo "The reactor must be built first, for example:"
+  echo "  ./full-build.sh --no-tests"
+  echo ""
+  echo "Usage: ./regenerate-mwe2.sh [--local-repository=PATH] [workflow ...]"
+  echo "       ./regenerate-mwe2.sh --list"
+  echo ""
+  echo "With no workflow arguments, all workflows are run."
+}
+
+list_workflows() {
+  local entry
+  for entry in "${WORKFLOWS[@]}"; do
+    echo "${entry%%|*}"
+  done
+}
+
+LOCAL_REPOSITORY=
+SELECTIONS=
+while (( $# > 0 )); do
+  case "$1" in
+    -h | --help)
+      if (( $# != 1 )); then
+        echo "--help cannot be combined with other arguments." >&2
+        exit 1
+      fi
+      usage
+      exit
+      ;;
+    --list)
+      if (( $# != 1 )); then
+        echo "--list cannot be combined with other arguments." >&2
+        exit 1
+      fi
+      list_workflows
+      exit
+      ;;
+    --local-repository=*)
+      if [[ -n "$LOCAL_REPOSITORY" ]]; then
+        echo "Only one --local-repository can be specified." >&2
+        exit 1
+      fi
+      LOCAL_REPOSITORY="${1#*=}"
+      if [[ -z "$LOCAL_REPOSITORY" ]]; then
+        echo "--local-repository requires a path." >&2
+        exit 1
+      fi
+      ;;
+    --*)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+    *)
+      case " $SELECTIONS " in
+        *" $1 "*) ;;
+        *) SELECTIONS="$SELECTIONS $1" ;;
+      esac
+      ;;
+  esac
+  shift
+done
+
+if [[ -n "$SELECTIONS" ]]; then
+  for selection in $SELECTIONS; do
+    found=false
+    for entry in "${WORKFLOWS[@]}"; do
+      if [[ "$selection" == "${entry%%|*}" ]]; then
+        found=true
+        break
+      fi
+    done
+    if [[ "$found" == false ]]; then
+      echo "Unknown workflow: $selection" >&2
+      usage >&2
+      exit 1
+    fi
+  done
+fi
+
+for entry in "${WORKFLOWS[@]}"; do
+  IFS='|' read -r name project _ <<< "$entry"
+  if [[ -n "$SELECTIONS" && " $SELECTIONS " != *" $name "* ]]; then
+    continue
+  fi
+  if [[ ! -d "$ROOT/$project/target/classes" &&
+        ! -d "$ROOT/$project/target/test-classes" ]]; then
+    echo "Missing reactor output for $project. Run ./full-build.sh --no-tests first." >&2
+    exit 1
+  fi
+done
+
+cd "$ROOT"
+if [[ -n "$LOCAL_REPOSITORY" ]]; then
+  ./mvnw -q -f "$GENERATOR_DEPENDENCIES" \
+    "-Dmaven.repo.local=$LOCAL_REPOSITORY" \
+    dependency:build-classpath \
+    -DincludeScope=compile \
+    "-Dmdep.outputFile=$MWE2_CLASSPATH_FILE"
+else
+  ./mvnw -q -f "$GENERATOR_DEPENDENCIES" dependency:build-classpath \
+    -DincludeScope=compile \
+    "-Dmdep.outputFile=$MWE2_CLASSPATH_FILE"
+fi
+
+TARGET_CLASSES="$(find "$ROOT" -type d -path '*/target/classes' -print \
+  | sort \
+  | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
+TARGET_TEST_CLASSES="$(find "$ROOT" -type d -path '*/target/test-classes' -print \
+  | sort \
+  | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
+EXAMPLE_SOURCES="$(find "$ROOT/org.eclipse.xtext.xtext.ui.examples/projects" \
+  -type d -path '*/src' -print \
+  | sort \
+  | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
+CLASSPATH="$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
+JAVA_ARGS=(
+  -Xmx2g
+)
+
+for entry in "${WORKFLOWS[@]}"; do
+  IFS='|' read -r name project workflow <<< "$entry"
+
+  if [[ -n "$SELECTIONS" && " $SELECTIONS " != *" $name "* ]]; then
+    continue
+  fi
+
+  echo "==> $name"
+  cd "$ROOT/$project"
+  workflow_classpath="$CLASSPATH"
+  if [[ "$name" == "xbase" ]]; then
+    generator_classes="$MWE2_WORK_DIR/xtend-generator"
+    mkdir -p "$generator_classes"
+    javac \
+      -cp "$CLASSPATH" \
+      -d "$generator_classes" \
+      "$ROOT"/org.eclipse.xtend.core/generator/org/eclipse/xtend/core/parser/*.java \
+      "$ROOT"/org.eclipse.xtend.core/generator-xtend-gen/org/eclipse/xtend/core/parser/*.java \
+      "$ROOT"/org.eclipse.xtext.xbase/generator/org/eclipse/xtext/xbase/GenerateXbase.java
+    workflow_classpath="$generator_classes:$CLASSPATH"
+  elif [[ "$name" == "xtext-ui-test-grammar" ]]; then
+    generator_classes="$MWE2_WORK_DIR/xtext-ui-test-generator"
+    mkdir -p "$generator_classes"
+    javac \
+      -cp "$CLASSPATH" \
+      -d "$generator_classes" \
+      generator/org/eclipse/xtext/xtext/ui/ecore2xtext/Ecore2XtextGenerator.java
+    workflow_classpath="$generator_classes:$CLASSPATH"
+  fi
+  java "${JAVA_ARGS[@]}" \
+    -cp "$workflow_classpath" \
+    org.eclipse.emf.mwe2.launch.runtime.Mwe2Launcher \
+    "$workflow"
+done

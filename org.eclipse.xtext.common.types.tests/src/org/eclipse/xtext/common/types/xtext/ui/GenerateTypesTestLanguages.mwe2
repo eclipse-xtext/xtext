@@ -51,6 +51,7 @@ Workflow {
 			fileExtensions = "typesAssistTest"
     		referencedResource = "platform:/resource/org.eclipse.xtext.common.types/model/JavaVMTypes.genmodel"
 			
+			fragment = ecore.EMFGeneratorFragment2 auto-inject {}
 			fragment = @CommonTestLanguagesFragments {}
             fragment = generator.GeneratorFragment2 {
             	generateStub = false
@@ -61,6 +62,7 @@ Workflow {
 			fileExtensions = "typesRefactoring"
     		referencedResource = "platform:/resource/org.eclipse.xtext.common.types/model/JavaVMTypes.genmodel"
     		
+			fragment = ecore.EMFGeneratorFragment2 auto-inject {}
 			fragment = @CommonTestLanguagesFragments {}
 			fragment = junit.JUnitFragment {
 				generateStub = false

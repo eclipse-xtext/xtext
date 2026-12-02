@@ -11,9 +11,6 @@ module org.eclipse.xtext.common.types.xtext.ui.CommonTestLanguagesFragments
 import org.eclipse.xtext.xtext.generator.*
 
 CompositeGeneratorFragment2 {
-	fragment = ecore.EMFGeneratorFragment2 {
-		emfRuntimeVersion = "2.36"
-	}
 	fragment = grammarAccess.GrammarAccessFragment2 {}
 	fragment = resourceFactory.ResourceFactoryFragment2 {}
 	fragment = serializer.SerializerFragment2 {
