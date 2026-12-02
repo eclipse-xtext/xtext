@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.ui.tests/src-gen" modelPluginID="org.eclipse.xtext.ui.tests"
     forceOverwrite="true" modelName="DomainModelTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="DomainModelTest" basePackage="org.eclipse.xtext.ui.tests.editor.contentassist"
       disposableProviderFactory="true" fileExtensions="domainmodeltestlanguage" ecorePackage="DomainModelTestLanguage.ecore#/">
     <genClasses ecoreClass="DomainModelTestLanguage.ecore#//Model">

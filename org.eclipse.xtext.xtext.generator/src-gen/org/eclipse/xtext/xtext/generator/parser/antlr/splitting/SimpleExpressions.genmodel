@@ -4,7 +4,7 @@
     editorDirectory="/org.eclipse.xtext.xtext.generator.editor/src" modelPluginID="org.eclipse.xtext.xtext.generator"
     forceOverwrite="true" modelName="SimpleExpressions" updateClasspath="false" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     complianceLevel="17.0" copyrightFields="false" editPluginID="org.eclipse.xtext.xtext.generator.edit"
-    editorPluginID="org.eclipse.xtext.xtext.generator.editor" runtimeVersion="2.36">
+    editorPluginID="org.eclipse.xtext.xtext.generator.editor" runtimeVersion="2.44">
   <genPackages prefix="SimpleExpressions" basePackage="org.eclipse.xtext.xtext.generator.parser.antlr.splitting"
       disposableProviderFactory="true" ecorePackage="SimpleExpressions.ecore#/">
     <genClasses ecoreClass="SimpleExpressions.ecore#//IfCondition">

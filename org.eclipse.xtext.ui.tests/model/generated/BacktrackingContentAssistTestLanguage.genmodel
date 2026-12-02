@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.ui.tests/src-gen" modelPluginID="org.eclipse.xtext.ui.tests"
     forceOverwrite="true" modelName="BacktrackingContentAssistTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="BacktrackingContentAssistTest" basePackage="org.eclipse.xtext.ui.tests.editor.contentassist"
       disposableProviderFactory="true" fileExtensions="backtrackingcontentassisttestlanguage"
       ecorePackage="BacktrackingContentAssistTestLanguage.ecore#/">

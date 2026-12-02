@@ -32,7 +32,7 @@ Workflow {
 			grammarUri = "classpath:/org/eclipse/xtext/builder/tests/BuilderTestLanguage.xtext"
 			
 			fragment = ecore.EMFGeneratorFragment2 {
-				emfRuntimeVersion = "2.36"
+				emfRuntimeVersion = "2.44"
 				jdkLevel = "JDK170"
 			}
 			fragment = grammarAccess.GrammarAccessFragment2 {}

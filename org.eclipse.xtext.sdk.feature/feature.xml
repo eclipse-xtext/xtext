@@ -67,10 +67,10 @@ SPDX-License-Identifier: EPL-2.0
          version="0.0.0"/>
 
    <requires>
-      <import plugin="org.eclipse.emf.ecore" version="2.26.0" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.emf.common" version="2.24.0" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.emf.ecore.source" version="2.26.0" match="greaterOrEqual"/>
-      <import plugin="org.eclipse.emf.common.source" version="2.24.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.emf.ecore" version="2.41.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.emf.common" version="2.44.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.emf.ecore.source" version="2.41.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.emf.common.source" version="2.44.0" match="greaterOrEqual"/>
       <import feature="org.eclipse.emf.mwe2.language.sdk" version="2.21.0" match="greaterOrEqual"/>
       <import plugin="org.apache.commons.commons-logging" version="1.3.4" match="greaterOrEqual"/>
       <import plugin="org.apache.commons.commons-logging.source" version="1.3.4" match="greaterOrEqual"/>

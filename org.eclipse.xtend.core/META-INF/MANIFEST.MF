@@ -94,7 +94,7 @@ Export-Package: org.eclipse.xtend.core;version="2.46.0";
  org.eclipse.xtend.core.xtend.impl;version="2.46.0";x-internal:=true,
  org.eclipse.xtend.core.xtend.util;version="2.46.0";x-internal:=true
 Require-Bundle: org.eclipse.core.runtime;bundle-version="3.34.100",
- org.eclipse.emf.ecore;bundle-version="2.36.0";visibility:=reexport,
+ org.eclipse.emf.ecore;bundle-version="2.41.0";visibility:=reexport,
  org.eclipse.xtext.common.types;bundle-version="2.46.0";visibility:=reexport,
  org.eclipse.xtext.xbase;bundle-version="2.46.0";visibility:=reexport,
  org.eclipse.xtext;bundle-version="2.46.0",

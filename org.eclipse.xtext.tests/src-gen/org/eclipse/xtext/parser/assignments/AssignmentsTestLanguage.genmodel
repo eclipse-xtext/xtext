@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.tests/src-gen" modelPluginID="org.eclipse.xtext.tests"
     forceOverwrite="true" modelName="AssignmentsTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36" usedGenPackages="platform:/resource/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore">
+    copyrightFields="false" runtimeVersion="2.44" usedGenPackages="platform:/resource/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore">
   <genPackages prefix="AssignmentsTestLanguage" basePackage="org.eclipse.xtext.parser.assignments"
       disposableProviderFactory="true" fileExtensions="assignmentstestlanguage" ecorePackage="AssignmentsTestLanguage.ecore#/">
     <genClasses ecoreClass="AssignmentsTestLanguage.ecore#//Model">

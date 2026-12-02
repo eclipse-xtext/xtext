@@ -15,6 +15,6 @@ Import-Package: org.apache.log4j;version="1.2.27",
 Require-Bundle: org.eclipse.xtext.xbase.lib;bundle-version="2.46.0",
  org.eclipse.xtend.lib;bundle-version="2.46.0";resolution:=optional,
  org.eclipse.xtext.util;bundle-version="2.46.0",
- org.eclipse.emf.ecore;bundle-version="2.36.0"
+ org.eclipse.emf.ecore;bundle-version="2.41.0"
 Automatic-Module-Name: org.eclipse.xtext.xtext.wizard
 Eclipse-SourceReferences: eclipseSourceReferences
