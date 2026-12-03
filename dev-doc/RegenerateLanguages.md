@@ -2,11 +2,16 @@
 
 This document describes the necessary steps to regenerate the test- and production Xtext languages.
 
-1. Build the reactor and run the headless regeneration script:
+1. Build the reactor and run the headless regeneration script with `JAVA_HOME`
+	set to a JDK 21 installation:
 	```sh
 	./full-build.sh --no-tests
-	./regenerate-mwe2.sh
+	JAVA_HOME=/path/to/jdk-21 ./regenerate-mwe2.sh
 	```
+
+	JDK 21 matches the committed Xtend lexer tables. Newer JDKs may generate
+	different Unicode character classes even when regeneration succeeds. Other
+	generated output may still vary by environment.
 
 	Use `./regenerate-mwe2.sh --list` to list individual workflow groups or pass their
 	names to run a subset. If the initial build used a custom Maven repository, pass the
