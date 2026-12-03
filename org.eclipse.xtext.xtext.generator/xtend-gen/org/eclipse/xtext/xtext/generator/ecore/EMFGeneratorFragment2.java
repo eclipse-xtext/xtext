@@ -192,9 +192,9 @@ public class EMFGeneratorFragment2 extends AbstractXtextGeneratorFragment {
   private boolean suppressLoadInitialization = false;
 
   /**
-   * Default to 2.36 if available, otherwise #get will return null
+   * Default to 2.44 if available, otherwise #get will return null
    */
-  private GenRuntimeVersion emfRuntimeVersion = GenRuntimeVersion.get(GenRuntimeVersion.EMF236_VALUE);
+  private GenRuntimeVersion emfRuntimeVersion = GenRuntimeVersion.get(GenRuntimeVersion.EMF244_VALUE);
 
   private GenJDKLevel jdkLevel = GenJDKLevel.JDK170_LITERAL;
 
@@ -202,7 +202,7 @@ public class EMFGeneratorFragment2 extends AbstractXtextGeneratorFragment {
 
   /**
    * Sets the target EMF runtime version to generate for to the specified value.
-   * Defaults to 2.36.
+   * Defaults to 2.44.
    */
   public void setEmfRuntimeVersion(final String emfRuntimeVersion) {
     this.emfRuntimeVersion = GenRuntimeVersion.get(emfRuntimeVersion);

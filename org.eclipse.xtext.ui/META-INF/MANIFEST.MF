@@ -12,7 +12,7 @@ Require-Bundle: org.eclipse.core.runtime;bundle-version="3.34.100";visibility:=r
  org.eclipse.ui.ide;bundle-version="3.22.800",
  org.eclipse.xtext;bundle-version="2.46.0";visibility:=reexport,
  org.eclipse.ui.views;bundle-version="3.12.800",
- org.eclipse.emf.edit.ui;bundle-version="2.23.0";visibility:=reexport,
+ org.eclipse.emf.edit.ui;bundle-version="2.26.0";visibility:=reexport,
  org.eclipse.ui.workbench.texteditor;bundle-version="3.19.400",
  org.eclipse.jdt.core;bundle-version="3.44.0";resolution:=optional;x-installation:=greedy,
  org.eclipse.core.expressions;bundle-version="3.9.500",

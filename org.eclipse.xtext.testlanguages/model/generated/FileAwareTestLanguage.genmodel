@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.testlanguages/src-gen" modelPluginID="org.eclipse.xtext.testlanguages"
     forceOverwrite="true" modelName="FileAwareTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="FileAware" basePackage="org.eclipse.xtext.testlanguages.fileAware"
       disposableProviderFactory="true" fileExtensions="fileawaretestlanguage" ecorePackage="FileAwareTestLanguage.ecore#/">
     <genClasses ecoreClass="FileAwareTestLanguage.ecore#//PackageDeclaration">

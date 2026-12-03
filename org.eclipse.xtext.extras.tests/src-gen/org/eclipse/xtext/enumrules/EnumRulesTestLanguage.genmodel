@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.extras.tests/src-gen" modelPluginID="org.eclipse.xtext.extras.tests"
     forceOverwrite="true" modelName="EnumRulesTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36" usedGenPackages="../../../../../src/org/eclipse/xtext/enumrules/enums.genmodel#//enums">
+    copyrightFields="false" runtimeVersion="2.44" usedGenPackages="../../../../../src/org/eclipse/xtext/enumrules/enums.genmodel#//enums">
   <genPackages prefix="EnumRulesTestLanguage" basePackage="org.eclipse.xtext.enumrules"
       disposableProviderFactory="true" fileExtensions="enumrulestestlanguage" ecorePackage="EnumRulesTestLanguage.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="EnumRulesTestLanguage.ecore#//GeneratedEnum">
