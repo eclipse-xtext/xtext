@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.ui.tests/src-gen" modelPluginID="org.eclipse.xtext.ui.tests"
     forceOverwrite="true" modelName="Bug348427TestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="Bug348427TestLanguage" basePackage="org.eclipse.xtext.ui.tests.editor.contentassist"
       disposableProviderFactory="true" fileExtensions="bug348427testlanguage" ecorePackage="Bug348427TestLanguage.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="Bug348427TestLanguage.ecore#//EnumType">

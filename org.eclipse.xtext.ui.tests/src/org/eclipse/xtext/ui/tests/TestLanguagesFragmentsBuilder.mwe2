@@ -15,7 +15,7 @@ var classSplitting = true
 var skipGenerate = false
 var backtrack = false
 var memoize = false
-var emfRuntimeVersion = "2.36"
+var emfRuntimeVersion = "2.44"
 
 CompositeGeneratorFragment2 {
 	fragment = @org.eclipse.xtext.ui.tests.TestLanguagesFragments auto-inject {}

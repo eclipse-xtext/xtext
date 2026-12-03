@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.tests/src-gen" modelPluginID="org.eclipse.xtext.tests"
     forceOverwrite="true" modelName="InheritanceTest2Language" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36" usedGenPackages="platform:/resource/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore BaseInheritanceTestLanguage.genmodel#//baseInheritanceTest InheritanceTestLanguage.genmodel#//inheritanceTest">
+    copyrightFields="false" runtimeVersion="2.44" usedGenPackages="platform:/resource/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore BaseInheritanceTestLanguage.genmodel#//baseInheritanceTest InheritanceTestLanguage.genmodel#//inheritanceTest">
   <genPackages prefix="InheritanceTest2" basePackage="org.eclipse.xtext.grammarinheritance"
       disposableProviderFactory="true" fileExtensions="inheritancetest2language" ecorePackage="InheritanceTest2Language.ecore#/">
     <genClasses ecoreClass="InheritanceTest2Language.ecore#//Model">

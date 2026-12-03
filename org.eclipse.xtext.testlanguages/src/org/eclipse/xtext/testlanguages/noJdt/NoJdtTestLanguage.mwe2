@@ -14,7 +14,7 @@ XtextGeneratorLanguage {
 
 	// generates Java API for the generated EPackages
 	fragment = ecore.EMFGeneratorFragment2 auto-inject {
-		emfRuntimeVersion = "2.36"
+		emfRuntimeVersion = "2.44"
 	}
 
 	// serializer 2.0

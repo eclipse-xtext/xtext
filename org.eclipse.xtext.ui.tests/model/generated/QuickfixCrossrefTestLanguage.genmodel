@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.ui.tests/src-gen" modelPluginID="org.eclipse.xtext.ui.tests"
     forceOverwrite="true" modelName="QuickfixCrossrefTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="QuickfixCrossref" basePackage="org.eclipse.xtext.ui.tests.quickfix"
       disposableProviderFactory="true" fileExtensions="quickfixcrossreftestlanguage"
       ecorePackage="QuickfixCrossrefTestLanguage.ecore#/">

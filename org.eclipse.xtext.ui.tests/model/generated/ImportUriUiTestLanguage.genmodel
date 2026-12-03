@@ -4,7 +4,7 @@
     modelDirectory="/org.eclipse.xtext.ui.tests/src-gen" modelPluginID="org.eclipse.xtext.ui.tests"
     forceOverwrite="true" modelName="ImportUriUiTestLanguage" updateClasspath="false"
     rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" complianceLevel="17.0"
-    copyrightFields="false" runtimeVersion="2.36">
+    copyrightFields="false" runtimeVersion="2.44">
   <genPackages prefix="ImportUriUi" basePackage="org.eclipse.xtext.ui.tests.linking"
       disposableProviderFactory="true" fileExtensions="importuriuitestlanguage" ecorePackage="ImportUriUiTestLanguage.ecore#/">
     <genClasses ecoreClass="ImportUriUiTestLanguage.ecore#//Main">

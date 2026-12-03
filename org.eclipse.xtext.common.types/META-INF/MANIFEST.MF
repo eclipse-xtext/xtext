@@ -5,8 +5,8 @@ Bundle-Vendor: Eclipse Xtext
 Bundle-Version: 2.46.0.qualifier
 Bundle-SymbolicName: org.eclipse.xtext.common.types;singleton:=true
 Bundle-ActivationPolicy: lazy
-Require-Bundle: org.eclipse.emf.ecore;bundle-version="2.36.0",
- org.eclipse.emf.common;bundle-version="2.30.0",
+Require-Bundle: org.eclipse.emf.ecore;bundle-version="2.41.0",
+ org.eclipse.emf.common;bundle-version="2.44.0",
  org.eclipse.xtext;bundle-version="2.46.0",
  org.objectweb.asm;bundle-version="[9.11.1,10.0.0)",
  org.eclipse.xtend.lib;bundle-version="2.46.0"
