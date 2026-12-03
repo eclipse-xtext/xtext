@@ -24,9 +24,9 @@
 		<emf-xmi-version>2.39.0</emf-xmi-version>
 		<emf-codegen-version>2.27.0</emf-codegen-version>
 		<emf-codegen-ecore-version>2.44.0</emf-codegen-ecore-version>
-		<ecore-xcore-version>1.20.0</ecore-xcore-version>
-		<ecore-xcore-lib-version>1.6.0</ecore-xcore-lib-version>
-		<ecore-xtext-version>1.6.0</ecore-xtext-version>
+		<ecore-xcore-version>1.35.0</ecore-xcore-version>
+		<ecore-xcore-lib-version>1.7.1</ecore-xcore-lib-version>
+		<ecore-xtext-version>1.8.0</ecore-xtext-version>
 		<jdt-core-version>3.37.0</jdt-core-version>
 		<platform-osgi-version>3.19.0</platform-osgi-version>
 	</properties>
