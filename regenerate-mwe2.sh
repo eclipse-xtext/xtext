@@ -147,16 +147,17 @@ EXAMPLE_SOURCES="$(find "$ROOT/org.eclipse.xtext.xtext.ui.examples/projects" \
   -type d -path '*/src' -print \
   | sort \
   | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
-# MWE2 modules are resolved from the classpath. Put source folders first so
-# edited workflows are used instead of stale copies in target/classes.
-MWE2_SOURCES="$(find "$ROOT" -name '*.mwe2' \
+# MWE2 modules and Xbase grammars are resolved from the classpath. Put source
+# folders first so edits are used instead of stale copies in target/classes.
+MWE2_SOURCES="$(find . -name '*.mwe2' \
   -not -path '*/target/*' \
   -not -path '*/testdata/*' \
-  -not -path "$ROOT/org.eclipse.xtext.xtext.ui.examples/*" -print \
-  | sed -E "s|^$ROOT/([^/]+/[^/]+)/.*|$ROOT/\\1|" \
+  -not -path './org.eclipse.xtext.xtext.ui.examples/*' -print \
+  | sed -E 's|^\./([^/]+/[^/]+)/.*|\1|' \
   | sort -u \
+  | while IFS= read -r source; do printf '%s/%s\n' "$ROOT" "$source"; done \
   | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
-CLASSPATH="$MWE2_SOURCES:$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
+CLASSPATH="$MWE2_SOURCES:$ROOT/org.eclipse.xtext.xbase/src:$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
 # Use the same JDK as the Maven wrapper.
 if [[ -n "${JAVA_HOME:-}" ]]; then
   JAVA="$JAVA_HOME/bin/java"
