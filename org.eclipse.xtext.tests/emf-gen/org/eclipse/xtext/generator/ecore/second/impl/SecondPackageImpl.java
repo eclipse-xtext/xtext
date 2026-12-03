@@ -52,7 +52,6 @@ public class SecondPackageImpl extends EPackageImpl implements SecondPackage
   {
     super(eNS_URI, SecondFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

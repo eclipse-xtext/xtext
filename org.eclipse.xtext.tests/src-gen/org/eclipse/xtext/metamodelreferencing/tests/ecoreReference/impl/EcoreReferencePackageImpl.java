@@ -83,7 +83,6 @@ public class EcoreReferencePackageImpl extends EPackageImpl implements EcoreRefe
   {
     super(eNS_URI, EcoreReferenceFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

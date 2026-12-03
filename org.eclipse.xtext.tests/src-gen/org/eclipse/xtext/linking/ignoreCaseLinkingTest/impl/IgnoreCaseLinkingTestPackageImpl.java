@@ -62,7 +62,6 @@ public class IgnoreCaseLinkingTestPackageImpl extends EPackageImpl implements Ig
   {
     super(eNS_URI, IgnoreCaseLinkingTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

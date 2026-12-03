@@ -62,7 +62,6 @@ public class UnassignedRuleCallTestLanguagePackageImpl extends EPackageImpl impl
   {
     super(eNS_URI, UnassignedRuleCallTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

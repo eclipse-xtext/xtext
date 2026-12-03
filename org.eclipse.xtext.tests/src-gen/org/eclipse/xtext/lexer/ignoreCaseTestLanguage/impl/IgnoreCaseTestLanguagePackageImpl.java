@@ -53,7 +53,6 @@ public class IgnoreCaseTestLanguagePackageImpl extends EPackageImpl implements I
   {
     super(eNS_URI, IgnoreCaseTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

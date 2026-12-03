@@ -64,7 +64,6 @@ public class InheritanceTestPackageImpl extends EPackageImpl implements Inherita
   {
     super(eNS_URI, InheritanceTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

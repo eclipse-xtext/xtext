@@ -110,7 +110,6 @@ public class IndexTestLanguagePackageImpl extends EPackageImpl implements IndexT
   {
     super(eNS_URI, IndexTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

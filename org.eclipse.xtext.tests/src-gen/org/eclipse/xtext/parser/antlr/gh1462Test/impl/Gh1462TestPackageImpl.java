@@ -158,7 +158,6 @@ public class Gh1462TestPackageImpl extends EPackageImpl implements Gh1462TestPac
   {
     super(eNS_URI, Gh1462TestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

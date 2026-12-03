@@ -78,7 +78,6 @@ public class SimpleExpressionsPackageImpl extends EPackageImpl implements Simple
   {
     super(eNS_URI, SimpleExpressionsFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -59,7 +59,6 @@ public class NestedPackage1PackageImpl extends EPackageImpl implements NestedPac
 	{
 		super(eNS_URI, NestedPackage1Factory.eINSTANCE);
 	}
-
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

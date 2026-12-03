@@ -70,7 +70,6 @@ public class FragmentTestLanguagePackageImpl extends EPackageImpl implements Fra
   {
     super(eNS_URI, FragmentTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

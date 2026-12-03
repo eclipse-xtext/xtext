@@ -61,7 +61,6 @@ public class NestedRefsPackageImpl extends EPackageImpl implements NestedRefsPac
   {
     super(eNS_URI, NestedRefsFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

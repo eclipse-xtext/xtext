@@ -63,7 +63,6 @@ public class EnumAndReferenceTestLanguagePackageImpl extends EPackageImpl implem
   {
     super(eNS_URI, EnumAndReferenceTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

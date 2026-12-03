@@ -53,7 +53,6 @@ public class SerializationBug269362TestLanguagePackageImpl extends EPackageImpl 
   {
     super(eNS_URI, SerializationBug269362TestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

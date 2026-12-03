@@ -53,7 +53,6 @@ public class Formattertestlanguage2PackageImpl extends EPackageImpl implements F
   {
     super(eNS_URI, Formattertestlanguage2Factory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

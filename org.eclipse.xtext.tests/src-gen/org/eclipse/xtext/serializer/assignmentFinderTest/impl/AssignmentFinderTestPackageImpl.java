@@ -151,7 +151,6 @@ public class AssignmentFinderTestPackageImpl extends EPackageImpl implements Ass
   {
     super(eNS_URI, AssignmentFinderTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

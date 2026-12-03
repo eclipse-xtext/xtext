@@ -78,7 +78,6 @@ public class IndentationAwareUiTestLanguagePackageImpl extends EPackageImpl impl
   {
     super(eNS_URI, IndentationAwareUiTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

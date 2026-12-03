@@ -53,7 +53,6 @@ public class EcoreTerminalsTestLanguagePackageImpl extends EPackageImpl implemen
   {
     super(eNS_URI, EcoreTerminalsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

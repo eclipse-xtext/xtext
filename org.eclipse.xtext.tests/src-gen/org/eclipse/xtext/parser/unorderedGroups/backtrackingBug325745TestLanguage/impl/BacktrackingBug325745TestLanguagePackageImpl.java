@@ -86,7 +86,6 @@ public class BacktrackingBug325745TestLanguagePackageImpl extends EPackageImpl i
   {
     super(eNS_URI, BacktrackingBug325745TestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

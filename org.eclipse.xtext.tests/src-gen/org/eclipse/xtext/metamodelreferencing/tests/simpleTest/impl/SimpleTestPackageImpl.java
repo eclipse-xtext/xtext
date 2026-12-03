@@ -58,7 +58,6 @@ public class SimpleTestPackageImpl extends EPackageImpl implements SimpleTestPac
   {
     super(eNS_URI, SimpleTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

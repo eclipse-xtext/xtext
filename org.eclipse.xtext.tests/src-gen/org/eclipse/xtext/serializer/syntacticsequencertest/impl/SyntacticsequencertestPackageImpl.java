@@ -246,7 +246,6 @@ public class SyntacticsequencertestPackageImpl extends EPackageImpl implements S
   {
     super(eNS_URI, SyntacticsequencertestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

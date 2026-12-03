@@ -343,7 +343,6 @@ public class CsvalidationtestPackageImpl extends EPackageImpl implements Csvalid
   {
     super(eNS_URI, CsvalidationtestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

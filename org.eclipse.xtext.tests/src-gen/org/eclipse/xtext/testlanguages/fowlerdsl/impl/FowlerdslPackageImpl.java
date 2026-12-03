@@ -86,7 +86,6 @@ public class FowlerdslPackageImpl extends EPackageImpl implements FowlerdslPacka
   {
     super(eNS_URI, FowlerdslFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

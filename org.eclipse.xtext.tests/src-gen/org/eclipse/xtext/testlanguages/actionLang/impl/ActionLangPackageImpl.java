@@ -70,7 +70,6 @@ public class ActionLangPackageImpl extends EPackageImpl implements ActionLangPac
   {
     super(eNS_URI, ActionLangFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

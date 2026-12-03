@@ -70,7 +70,6 @@ public class ImportedURIPackageImpl extends EPackageImpl implements ImportedURIP
   {
     super(eNS_URI, ImportedURIFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

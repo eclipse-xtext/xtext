@@ -64,7 +64,6 @@ public class IgnoreCaseNamespacesTestPackageImpl extends EPackageImpl implements
   {
     super(eNS_URI, IgnoreCaseNamespacesTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

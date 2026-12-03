@@ -78,7 +78,6 @@ public class UnicodePackageImpl extends EPackageImpl implements UnicodePackage
   {
     super(eNS_URI, UnicodeFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

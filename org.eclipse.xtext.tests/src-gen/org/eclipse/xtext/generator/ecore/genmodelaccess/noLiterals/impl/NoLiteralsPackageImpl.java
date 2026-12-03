@@ -78,7 +78,6 @@ public class NoLiteralsPackageImpl extends EPackageImpl implements NoLiteralsPac
 	{
 		super(eNS_URI, NoLiteralsFactory.eINSTANCE);
 	}
-
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

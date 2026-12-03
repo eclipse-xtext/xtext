@@ -62,7 +62,6 @@ public class CommentAssociationPackageImpl extends EPackageImpl implements Comme
   {
     super(eNS_URI, CommentAssociationFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

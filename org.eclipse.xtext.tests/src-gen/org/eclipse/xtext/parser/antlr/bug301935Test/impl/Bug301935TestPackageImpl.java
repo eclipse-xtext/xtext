@@ -53,7 +53,6 @@ public class Bug301935TestPackageImpl extends EPackageImpl implements Bug301935T
   {
     super(eNS_URI, Bug301935TestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -269,7 +269,6 @@ public class XtextTestPackageImpl extends EPackageImpl implements XtextTestPacka
   {
     super(eNS_URI, XtextTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -61,7 +61,6 @@ public class SuperPackagePackageImpl extends EPackageImpl implements SuperPackag
   {
     super(eNS_URI, SuperPackageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

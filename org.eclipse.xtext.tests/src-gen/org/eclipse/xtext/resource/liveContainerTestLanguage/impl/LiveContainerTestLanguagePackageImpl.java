@@ -53,7 +53,6 @@ public class LiveContainerTestLanguagePackageImpl extends EPackageImpl implement
   {
     super(eNS_URI, LiveContainerTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

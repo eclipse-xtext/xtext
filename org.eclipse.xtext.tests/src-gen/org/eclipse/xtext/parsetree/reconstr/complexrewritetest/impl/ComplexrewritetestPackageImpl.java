@@ -171,7 +171,6 @@ public class ComplexrewritetestPackageImpl extends EPackageImpl implements Compl
   {
     super(eNS_URI, ComplexrewritetestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

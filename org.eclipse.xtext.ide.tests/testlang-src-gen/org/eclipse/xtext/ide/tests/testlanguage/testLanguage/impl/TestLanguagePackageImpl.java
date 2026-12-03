@@ -142,7 +142,6 @@ public class TestLanguagePackageImpl extends EPackageImpl implements TestLanguag
   {
     super(eNS_URI, TestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

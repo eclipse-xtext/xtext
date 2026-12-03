@@ -53,7 +53,6 @@ public class QualifiedNamePackageImpl extends EPackageImpl implements QualifiedN
   {
     super(eNS_URI, QualifiedNameFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

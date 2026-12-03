@@ -99,7 +99,6 @@ public class ActionLang3PackageImpl extends EPackageImpl implements ActionLang3P
   {
     super(eNS_URI, ActionLang3Factory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

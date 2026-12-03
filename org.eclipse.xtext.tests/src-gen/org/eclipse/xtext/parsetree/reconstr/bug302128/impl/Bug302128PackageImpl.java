@@ -62,7 +62,6 @@ public class Bug302128PackageImpl extends EPackageImpl implements Bug302128Packa
   {
     super(eNS_URI, Bug302128Factory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

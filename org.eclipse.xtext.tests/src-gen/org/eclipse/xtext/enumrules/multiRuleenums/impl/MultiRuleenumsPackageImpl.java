@@ -61,7 +61,6 @@ public class MultiRuleenumsPackageImpl extends EPackageImpl implements MultiRule
   {
     super(eNS_URI, MultiRuleenumsFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

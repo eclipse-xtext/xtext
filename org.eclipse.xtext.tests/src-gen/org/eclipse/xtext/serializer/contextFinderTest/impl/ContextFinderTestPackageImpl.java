@@ -183,7 +183,6 @@ public class ContextFinderTestPackageImpl extends EPackageImpl implements Contex
   {
     super(eNS_URI, ContextFinderTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

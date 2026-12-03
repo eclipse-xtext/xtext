@@ -53,7 +53,6 @@ public class BaseInheritanceTestPackageImpl extends EPackageImpl implements Base
   {
     super(eNS_URI, BaseInheritanceTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

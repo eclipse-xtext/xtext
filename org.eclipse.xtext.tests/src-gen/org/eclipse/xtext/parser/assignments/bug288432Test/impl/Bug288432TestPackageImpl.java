@@ -110,7 +110,6 @@ public class Bug288432TestPackageImpl extends EPackageImpl implements Bug288432T
   {
     super(eNS_URI, Bug288432TestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
