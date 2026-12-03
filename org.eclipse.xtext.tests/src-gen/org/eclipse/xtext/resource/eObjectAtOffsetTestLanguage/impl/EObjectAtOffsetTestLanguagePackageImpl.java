@@ -86,7 +86,6 @@ public class EObjectAtOffsetTestLanguagePackageImpl extends EPackageImpl impleme
   {
     super(eNS_URI, EObjectAtOffsetTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

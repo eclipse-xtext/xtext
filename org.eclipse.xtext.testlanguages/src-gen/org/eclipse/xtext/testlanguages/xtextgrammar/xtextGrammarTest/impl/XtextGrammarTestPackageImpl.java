@@ -229,7 +229,6 @@ public class XtextGrammarTestPackageImpl extends EPackageImpl implements XtextGr
   {
     super(eNS_URI, XtextGrammarTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

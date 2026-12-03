@@ -53,7 +53,6 @@ public class MultiValueFeatureTestLanguagePackageImpl extends EPackageImpl imple
   {
     super(eNS_URI, MultiValueFeatureTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

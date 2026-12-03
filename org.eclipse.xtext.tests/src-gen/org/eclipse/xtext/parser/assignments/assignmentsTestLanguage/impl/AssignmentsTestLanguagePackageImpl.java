@@ -70,7 +70,6 @@ public class AssignmentsTestLanguagePackageImpl extends EPackageImpl implements 
   {
     super(eNS_URI, AssignmentsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

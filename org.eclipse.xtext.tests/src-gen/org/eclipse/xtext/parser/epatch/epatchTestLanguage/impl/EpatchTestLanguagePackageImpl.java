@@ -214,7 +214,6 @@ public class EpatchTestLanguagePackageImpl extends EPackageImpl implements Epatc
   {
     super(eNS_URI, EpatchTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

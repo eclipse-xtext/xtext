@@ -70,7 +70,6 @@ public class Bug317840TestLanguagePackageImpl extends EPackageImpl implements Bu
   {
     super(eNS_URI, Bug317840TestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

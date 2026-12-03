@@ -62,7 +62,6 @@ public class TreeTestLanguagePackageImpl extends EPackageImpl implements TreeTes
   {
     super(eNS_URI, TreeTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

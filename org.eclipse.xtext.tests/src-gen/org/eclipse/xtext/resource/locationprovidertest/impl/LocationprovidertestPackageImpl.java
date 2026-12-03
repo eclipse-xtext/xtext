@@ -118,7 +118,6 @@ public class LocationprovidertestPackageImpl extends EPackageImpl implements Loc
   {
     super(eNS_URI, LocationprovidertestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

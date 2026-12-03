@@ -230,7 +230,6 @@ public class XtextTerminalsTestLanguagePackageImpl extends EPackageImpl implemen
   {
     super(eNS_URI, XtextTerminalsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

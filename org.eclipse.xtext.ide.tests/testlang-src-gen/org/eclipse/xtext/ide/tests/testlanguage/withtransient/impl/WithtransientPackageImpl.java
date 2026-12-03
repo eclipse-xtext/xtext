@@ -52,7 +52,6 @@ public class WithtransientPackageImpl extends EPackageImpl implements Withtransi
 	{
 		super(eNS_URI, WithtransientFactory.eINSTANCE);
 	}
-
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

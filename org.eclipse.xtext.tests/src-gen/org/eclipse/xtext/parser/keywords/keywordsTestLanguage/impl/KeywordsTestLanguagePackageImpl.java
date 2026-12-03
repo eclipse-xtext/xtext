@@ -53,7 +53,6 @@ public class KeywordsTestLanguagePackageImpl extends EPackageImpl implements Key
   {
     super(eNS_URI, KeywordsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

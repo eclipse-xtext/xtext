@@ -333,7 +333,6 @@ public class BeeLangTestLanguagePackageImpl extends EPackageImpl implements BeeL
   {
     super(eNS_URI, BeeLangTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

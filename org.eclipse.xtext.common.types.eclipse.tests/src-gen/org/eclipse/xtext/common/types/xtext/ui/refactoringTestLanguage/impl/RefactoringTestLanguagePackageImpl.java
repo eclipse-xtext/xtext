@@ -63,7 +63,6 @@ public class RefactoringTestLanguagePackageImpl extends EPackageImpl implements 
   {
     super(eNS_URI, RefactoringTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -53,7 +53,6 @@ public class Bug406914TestPackageImpl extends EPackageImpl implements Bug406914T
   {
     super(eNS_URI, Bug406914TestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

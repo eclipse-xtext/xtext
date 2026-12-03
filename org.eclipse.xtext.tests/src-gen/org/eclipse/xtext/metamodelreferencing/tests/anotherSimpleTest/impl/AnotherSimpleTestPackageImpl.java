@@ -56,7 +56,6 @@ public class AnotherSimpleTestPackageImpl extends EPackageImpl implements Anothe
   {
     super(eNS_URI, AnotherSimpleTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

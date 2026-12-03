@@ -70,7 +70,6 @@ public class LangATestLanguagePackageImpl extends EPackageImpl implements LangAT
   {
     super(eNS_URI, LangATestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

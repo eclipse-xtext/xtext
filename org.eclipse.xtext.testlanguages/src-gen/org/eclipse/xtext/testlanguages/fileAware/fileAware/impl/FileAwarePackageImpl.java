@@ -69,7 +69,6 @@ public class FileAwarePackageImpl extends EPackageImpl implements FileAwarePacka
   {
     super(eNS_URI, FileAwareFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -62,7 +62,6 @@ public class OptionalEmptyPackageImpl extends EPackageImpl implements OptionalEm
   {
     super(eNS_URI, OptionalEmptyFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

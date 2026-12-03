@@ -118,7 +118,6 @@ public class HiddenTerminalsTestLanguagePackageImpl extends EPackageImpl impleme
   {
     super(eNS_URI, HiddenTerminalsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

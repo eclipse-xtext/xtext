@@ -62,7 +62,6 @@ public class ActionLang2PackageImpl extends EPackageImpl implements ActionLang2P
   {
     super(eNS_URI, ActionLang2Factory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

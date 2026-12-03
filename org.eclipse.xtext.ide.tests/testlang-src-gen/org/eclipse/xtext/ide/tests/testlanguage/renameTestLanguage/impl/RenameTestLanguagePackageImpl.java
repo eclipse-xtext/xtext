@@ -62,7 +62,6 @@ public class RenameTestLanguagePackageImpl extends EPackageImpl implements Renam
   {
     super(eNS_URI, RenameTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

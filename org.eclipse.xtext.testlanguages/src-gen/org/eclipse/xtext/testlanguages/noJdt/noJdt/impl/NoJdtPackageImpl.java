@@ -61,7 +61,6 @@ public class NoJdtPackageImpl extends EPackageImpl implements NoJdtPackage
   {
     super(eNS_URI, NoJdtFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -126,7 +126,6 @@ public class PartialParserTestLanguagePackageImpl extends EPackageImpl implement
   {
     super(eNS_URI, PartialParserTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

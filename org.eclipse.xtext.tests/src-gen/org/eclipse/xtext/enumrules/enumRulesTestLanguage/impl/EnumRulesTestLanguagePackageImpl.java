@@ -63,7 +63,6 @@ public class EnumRulesTestLanguagePackageImpl extends EPackageImpl implements En
   {
     super(eNS_URI, EnumRulesTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

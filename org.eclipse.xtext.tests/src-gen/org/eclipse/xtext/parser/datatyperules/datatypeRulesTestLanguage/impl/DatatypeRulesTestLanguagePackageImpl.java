@@ -62,7 +62,6 @@ public class DatatypeRulesTestLanguagePackageImpl extends EPackageImpl implement
   {
     super(eNS_URI, DatatypeRulesTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

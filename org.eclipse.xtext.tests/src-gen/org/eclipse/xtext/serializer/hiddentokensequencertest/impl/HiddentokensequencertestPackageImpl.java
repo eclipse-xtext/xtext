@@ -70,7 +70,6 @@ public class HiddentokensequencertestPackageImpl extends EPackageImpl implements
   {
     super(eNS_URI, HiddentokensequencertestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

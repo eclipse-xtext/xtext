@@ -77,7 +77,6 @@ public class TransientvaluestestPackageImpl extends EPackageImpl implements Tran
   {
     super(eNS_URI, TransientvaluestestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -200,7 +200,6 @@ public class PartialSerializationTestLanguagePackageImpl extends EPackageImpl im
   {
     super(eNS_URI, PartialSerializationTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

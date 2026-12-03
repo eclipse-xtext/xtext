@@ -70,7 +70,6 @@ public class UnorderedGroupsTestLanguagePackageImpl extends EPackageImpl impleme
   {
     super(eNS_URI, UnorderedGroupsTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

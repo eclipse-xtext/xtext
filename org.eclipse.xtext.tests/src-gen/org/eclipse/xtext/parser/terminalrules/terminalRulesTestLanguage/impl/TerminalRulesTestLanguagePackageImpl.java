@@ -53,7 +53,6 @@ public class TerminalRulesTestLanguagePackageImpl extends EPackageImpl implement
   {
     super(eNS_URI, TerminalRulesTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

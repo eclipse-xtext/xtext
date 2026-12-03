@@ -57,7 +57,6 @@ public class OtherTestPackageImpl extends EPackageImpl implements OtherTestPacka
   {
     super(eNS_URI, OtherTestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

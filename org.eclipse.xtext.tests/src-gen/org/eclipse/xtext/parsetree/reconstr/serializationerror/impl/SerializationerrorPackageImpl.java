@@ -86,7 +86,6 @@ public class SerializationerrorPackageImpl extends EPackageImpl implements Seria
   {
     super(eNS_URI, SerializationerrorFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

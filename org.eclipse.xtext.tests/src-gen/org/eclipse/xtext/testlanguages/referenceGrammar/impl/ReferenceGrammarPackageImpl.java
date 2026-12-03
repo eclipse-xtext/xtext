@@ -102,7 +102,6 @@ public class ReferenceGrammarPackageImpl extends EPackageImpl implements Referen
   {
     super(eNS_URI, ReferenceGrammarFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

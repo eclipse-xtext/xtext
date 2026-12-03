@@ -69,7 +69,6 @@ public class FormattertestlanguagePackageImpl extends EPackageImpl implements Fo
   {
     super(eNS_URI, FormattertestlanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

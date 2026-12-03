@@ -53,7 +53,6 @@ public class LiveContainerBuilderIntegerationTestLanguagePackageImpl extends EPa
   {
     super(eNS_URI, LiveContainerBuilderIntegerationTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

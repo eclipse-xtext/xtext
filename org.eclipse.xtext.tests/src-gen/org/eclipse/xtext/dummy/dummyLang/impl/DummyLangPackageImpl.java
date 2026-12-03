@@ -62,7 +62,6 @@ public class DummyLangPackageImpl extends EPackageImpl implements DummyLangPacka
   {
     super(eNS_URI, DummyLangFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

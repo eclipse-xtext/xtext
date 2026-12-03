@@ -174,7 +174,6 @@ public class RegionaccesstestlanguagePackageImpl extends EPackageImpl implements
   {
     super(eNS_URI, RegionaccesstestlanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

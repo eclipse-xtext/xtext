@@ -62,7 +62,6 @@ public class IndentLangPackageImpl extends EPackageImpl implements IndentLangPac
   {
     super(eNS_URI, IndentLangFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -422,7 +422,6 @@ public class SequencertestPackageImpl extends EPackageImpl implements Sequencert
   {
     super(eNS_URI, SequencertestFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

@@ -134,7 +134,6 @@ public class LookaheadLangPackageImpl extends EPackageImpl implements LookaheadL
   {
     super(eNS_URI, LookaheadLangFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

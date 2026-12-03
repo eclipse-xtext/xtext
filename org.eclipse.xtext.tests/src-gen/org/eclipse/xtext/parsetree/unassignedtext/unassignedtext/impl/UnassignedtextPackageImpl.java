@@ -101,7 +101,6 @@ public class UnassignedtextPackageImpl extends EPackageImpl implements Unassigne
   {
     super(eNS_URI, UnassignedtextFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

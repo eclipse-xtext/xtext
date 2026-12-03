@@ -63,7 +63,6 @@ public class SubPackagePackageImpl extends EPackageImpl implements SubPackagePac
   {
     super(eNS_URI, SubPackageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
