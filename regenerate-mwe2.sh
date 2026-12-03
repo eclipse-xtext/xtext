@@ -157,6 +157,14 @@ MWE2_SOURCES="$(find "$ROOT" -name '*.mwe2' \
   | sort -u \
   | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
 CLASSPATH="$MWE2_SOURCES:$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
+# Use the same JDK as the Maven wrapper.
+if [[ -n "${JAVA_HOME:-}" ]]; then
+  JAVA="$JAVA_HOME/bin/java"
+  JAVAC="$JAVA_HOME/bin/javac"
+else
+  JAVA=java
+  JAVAC=javac
+fi
 JAVA_ARGS=(
   -Xmx2g
 )
@@ -176,7 +184,7 @@ for entry in "${WORKFLOWS[@]}"; do
   if [[ "$name" == "xbase" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtend-generator"
     mkdir -p "$generator_classes"
-    javac \
+    "$JAVAC" \
       -cp "$CLASSPATH" \
       -d "$generator_classes" \
       "$ROOT"/org.eclipse.xtend.core/generator/org/eclipse/xtend/core/parser/*.java \
@@ -186,13 +194,13 @@ for entry in "${WORKFLOWS[@]}"; do
   elif [[ "$name" == "xtext-ui-test-grammar" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtext-ui-test-generator"
     mkdir -p "$generator_classes"
-    javac \
+    "$JAVAC" \
       -cp "$CLASSPATH" \
       -d "$generator_classes" \
       generator/org/eclipse/xtext/xtext/ui/ecore2xtext/Ecore2XtextGenerator.java
     workflow_classpath="$generator_classes:$workflow_classpath"
   fi
-  java "${JAVA_ARGS[@]}" \
+  "$JAVA" "${JAVA_ARGS[@]}" \
     -cp "$workflow_classpath" \
     org.eclipse.emf.mwe2.launch.runtime.Mwe2Launcher \
     "$workflow"
