@@ -147,7 +147,16 @@ EXAMPLE_SOURCES="$(find "$ROOT/org.eclipse.xtext.xtext.ui.examples/projects" \
   -type d -path '*/src' -print \
   | sort \
   | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
-CLASSPATH="$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
+# MWE2 modules are resolved from the classpath. Put source folders first so
+# edited workflows are used instead of stale copies in target/classes.
+MWE2_SOURCES="$(find "$ROOT" -name '*.mwe2' \
+  -not -path '*/target/*' \
+  -not -path '*/testdata/*' \
+  -not -path "$ROOT/org.eclipse.xtext.xtext.ui.examples/*" -print \
+  | sed -E "s|^$ROOT/([^/]+/[^/]+)/.*|$ROOT/\\1|" \
+  | sort -u \
+  | awk 'NR > 1 { printf ":" } { printf "%s", $0 }')"
+CLASSPATH="$MWE2_SOURCES:$TARGET_CLASSES:$TARGET_TEST_CLASSES:$EXAMPLE_SOURCES:$(cat "$MWE2_CLASSPATH_FILE")"
 JAVA_ARGS=(
   -Xmx2g
 )
@@ -161,7 +170,9 @@ for entry in "${WORKFLOWS[@]}"; do
 
   echo "==> $name"
   cd "$ROOT/$project"
-  workflow_classpath="$CLASSPATH"
+  # Several projects define modules with the same name, such as
+  # CommonTestLanguagesFragments. The workflow's own source folder wins.
+  workflow_classpath="$ROOT/$project/${workflow%%/*}:$CLASSPATH"
   if [[ "$name" == "xbase" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtend-generator"
     mkdir -p "$generator_classes"
@@ -171,7 +182,7 @@ for entry in "${WORKFLOWS[@]}"; do
       "$ROOT"/org.eclipse.xtend.core/generator/org/eclipse/xtend/core/parser/*.java \
       "$ROOT"/org.eclipse.xtend.core/generator-xtend-gen/org/eclipse/xtend/core/parser/*.java \
       "$ROOT"/org.eclipse.xtext.xbase/generator/org/eclipse/xtext/xbase/GenerateXbase.java
-    workflow_classpath="$generator_classes:$CLASSPATH"
+    workflow_classpath="$generator_classes:$workflow_classpath"
   elif [[ "$name" == "xtext-ui-test-grammar" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtext-ui-test-generator"
     mkdir -p "$generator_classes"
@@ -179,7 +190,7 @@ for entry in "${WORKFLOWS[@]}"; do
       -cp "$CLASSPATH" \
       -d "$generator_classes" \
       generator/org/eclipse/xtext/xtext/ui/ecore2xtext/Ecore2XtextGenerator.java
-    workflow_classpath="$generator_classes:$CLASSPATH"
+    workflow_classpath="$generator_classes:$workflow_classpath"
   fi
   java "${JAVA_ARGS[@]}" \
     -cp "$workflow_classpath" \

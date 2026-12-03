@@ -40,7 +40,9 @@ var fileHeader = "/*************************************************************
 
 Workflow {
 
-	component = parser.JFlexLoader : jFlexMain {}
+	component = parser.JFlexLoader : jFlexMain {
+		askBeforeDownload = false
+	}
 
 	component = XtextGenerator auto-inject {
 		configuration = parser.XtendGeneratorModule {
