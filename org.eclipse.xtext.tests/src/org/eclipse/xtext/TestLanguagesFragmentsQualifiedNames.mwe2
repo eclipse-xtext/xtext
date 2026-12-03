@@ -15,6 +15,7 @@ var classSplitting = true
 var skipGenerate = false
 var backtrack = false
 var emfRuntimeVersion = "2.44"
+var jdkLevel = "JDK210"
 
 CompositeGeneratorFragment2 {
 	fragment = parser.antlr.XtextAntlrGeneratorFragment2 auto-inject {

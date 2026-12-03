@@ -51,7 +51,6 @@ public class FirstPackageImpl extends EPackageImpl implements FirstPackage
   {
     super(eNS_URI, FirstFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

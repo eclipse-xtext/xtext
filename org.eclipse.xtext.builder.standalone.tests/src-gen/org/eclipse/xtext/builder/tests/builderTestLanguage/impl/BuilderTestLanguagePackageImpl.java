@@ -72,7 +72,6 @@ public class BuilderTestLanguagePackageImpl extends EPackageImpl implements Buil
   {
     super(eNS_URI, BuilderTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
