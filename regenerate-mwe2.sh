@@ -181,6 +181,7 @@ for entry in "${WORKFLOWS[@]}"; do
   # Several projects define modules with the same name, such as
   # CommonTestLanguagesFragments. The workflow's own source folder wins.
   workflow_classpath="$ROOT/$project/${workflow%%/*}:$CLASSPATH"
+  workflow_java_args=("${JAVA_ARGS[@]}")
   if [[ "$name" == "xbase" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtend-generator"
     mkdir -p "$generator_classes"
@@ -191,6 +192,9 @@ for entry in "${WORKFLOWS[@]}"; do
       "$ROOT"/org.eclipse.xtend.core/generator-xtend-gen/org/eclipse/xtend/core/parser/*.java \
       "$ROOT"/org.eclipse.xtext.xbase/generator/org/eclipse/xtext/xbase/GenerateXbase.java
     workflow_classpath="$generator_classes:$workflow_classpath"
+    # JFlex 1.4.3 reads the generated ISO-8859-1 .flex file with the default
+    # charset. Since Java 18 that is UTF-8, which breaks the guillemets.
+    workflow_java_args+=(-Dfile.encoding=ISO-8859-1)
   elif [[ "$name" == "xtext-ui-test-grammar" ]]; then
     generator_classes="$MWE2_WORK_DIR/xtext-ui-test-generator"
     mkdir -p "$generator_classes"
@@ -200,7 +204,7 @@ for entry in "${WORKFLOWS[@]}"; do
       generator/org/eclipse/xtext/xtext/ui/ecore2xtext/Ecore2XtextGenerator.java
     workflow_classpath="$generator_classes:$workflow_classpath"
   fi
-  "$JAVA" "${JAVA_ARGS[@]}" \
+  "$JAVA" "${workflow_java_args[@]}" \
     -cp "$workflow_classpath" \
     org.eclipse.emf.mwe2.launch.runtime.Mwe2Launcher \
     "$workflow"
