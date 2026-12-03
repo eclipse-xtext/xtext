@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2010, 2024 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2010, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -61,7 +61,6 @@ public class Bug377311PackageImpl extends EPackageImpl implements Bug377311Packa
   {
     super(eNS_URI, Bug377311Factory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

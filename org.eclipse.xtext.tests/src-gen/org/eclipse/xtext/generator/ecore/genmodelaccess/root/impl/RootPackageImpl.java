@@ -78,7 +78,6 @@ public class RootPackageImpl extends EPackageImpl implements RootPackage
 	{
 		super(eNS_URI, RootFactory.eINSTANCE);
 	}
-
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

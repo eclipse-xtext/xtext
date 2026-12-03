@@ -62,7 +62,6 @@ public class PartialContentAssistTestLanguagePackageImpl extends EPackageImpl im
   {
     super(eNS_URI, PartialContentAssistTestLanguageFactory.eINSTANCE);
   }
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
