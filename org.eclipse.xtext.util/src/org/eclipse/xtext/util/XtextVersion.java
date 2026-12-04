@@ -45,7 +45,7 @@ public class XtextVersion {
 	}
 
 	public String getXtextGradlePluginVersion() {
-		return "4.0.0";
+		return "5.0.0";
 	}
 
 	/**
