@@ -57,6 +57,8 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
     local site_output
     local staged_contents
     local css
+    local css_asset
+    local css_assets
 
     destination="$XTEXT_ROOT/$module/contents"
     stage_dir="$(mktemp -d "$XTEXT_ROOT/$module/.eclipse-help.XXXXXX")"
@@ -84,6 +86,23 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
     for css in book.css code.css; do
       if [[ -f "$destination/$css" && ! -e "$staged_contents/$css" ]]; then
         cp -p "$destination/$css" "$staged_contents/$css"
+      fi
+      if [[ -f "$staged_contents/$css" ]]; then
+        css_assets="$stage_dir/$css.assets"
+        grep -oE "url\\([[:space:]]*['\"]?[^'\")]+['\"]?[[:space:]]*\\)" \
+          "$staged_contents/$css" |
+          sed -E "s/^url\\([[:space:]]*['\"]?//; s/['\"]?[[:space:]]*\\)$//" \
+          > "$css_assets" || true
+        while IFS= read -r css_asset; do
+          case "$css_asset" in
+            http:*|https:*|data:*|/*) continue ;;
+          esac
+          if [[ -f "$destination/$css_asset" &&
+                ! -e "$staged_contents/$css_asset" ]]; then
+            mkdir -p "$staged_contents/$(dirname "$css_asset")"
+            cp -p "$destination/$css_asset" "$staged_contents/$css_asset"
+          fi
+        done < "$css_assets"
       fi
     done
 
