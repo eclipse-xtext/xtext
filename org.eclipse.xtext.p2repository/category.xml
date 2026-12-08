@@ -21,10 +21,10 @@
    <bundle id="org.hamcrest" version="3.0.0.qualifier"/>
    <bundle id="org.kohsuke.args4j" version="2.37.0.qualifier"/>
    <bundle id="org.objectweb.asm" version="9.11.1.qualifier"/>
-   <bundle id="io.github.classgraph.classgraph" version="5.0.2.qualifier"/>
-   <bundle id="io.github.classgraph.classgraph-base" version="5.0.2.qualifier"/>
-   <bundle id="io.github.classgraph.classgraph-classpath" version="5.0.2.qualifier"/>
-   <bundle id="io.github.classgraph.classgraph-vfs" version="5.0.2.qualifier"/>
+   <bundle id="io.github.classgraph.classgraph" version="5.0.3.qualifier"/>
+   <bundle id="io.github.classgraph.classgraph-base" version="5.0.3.qualifier"/>
+   <bundle id="io.github.classgraph.classgraph-classpath" version="5.0.3.qualifier"/>
+   <bundle id="io.github.classgraph.classgraph-vfs" version="5.0.3.qualifier"/>
 
    <category-def name="Xtext" label="Xtext" />
 </site>
