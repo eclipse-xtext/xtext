@@ -22,6 +22,7 @@ pipeline {
   environment {
     DOWNLOAD_AREA = '/home/data/httpd/download.eclipse.org/modeling/tmf/xtext'
     REPOSITORY_PATH="${DOWNLOAD_AREA}/updates/milestones"
+    MVNW_REPOURL = 'https://repo.eclipse.org/content/repositories/maven_central'
   }
 
   tools {

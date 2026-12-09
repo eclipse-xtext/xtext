@@ -5,6 +5,10 @@ pipeline {
     }
   }
 
+  environment {
+    MVNW_REPOURL = 'https://repo.eclipse.org/content/repositories/maven_central'
+  }
+
   parameters {
     choice(name: 'TARGET_PLATFORM', choices: ['r202512', 'r202603', 'r202606', 'r202609', 'r202612', 'latest'], description: 'Which Target Platform should be used?')
     // see https://wiki.eclipse.org/Jenkins#JDK
