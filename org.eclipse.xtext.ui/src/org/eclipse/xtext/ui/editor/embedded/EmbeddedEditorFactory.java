@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2019 itemis AG (http://www.itemis.eu) and others.
+ * Copyright (c) 2011, 2026 itemis AG (http://www.itemis.eu) and others.
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
@@ -16,6 +16,8 @@ import org.eclipse.core.commands.operations.IUndoContext;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.jface.preference.IPreferenceStore;
+import org.eclipse.jface.preference.PreferenceConverter;
 import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.IDocumentPartitioner;
 import org.eclipse.jface.text.ITextListener;
@@ -35,9 +37,11 @@ import org.eclipse.jface.text.source.ISharedTextColors;
 import org.eclipse.jface.text.source.LineNumberRulerColumn;
 import org.eclipse.jface.text.source.OverviewRuler;
 import org.eclipse.jface.text.source.SourceViewer;
+import org.eclipse.jface.util.IPropertyChangeListener;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
 import org.eclipse.jface.viewers.SelectionChangedEvent;
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.events.DisposeEvent;
 import org.eclipse.swt.events.DisposeListener;
 import org.eclipse.swt.graphics.Color;
@@ -45,10 +49,12 @@ import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
+import org.eclipse.swt.widgets.Display;
 import org.eclipse.text.undo.DocumentUndoManagerRegistry;
 import org.eclipse.text.undo.IDocumentUndoManager;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.editors.text.EditorsUI;
+import org.eclipse.ui.texteditor.AbstractDecoratedTextEditorPreferenceConstants;
 import org.eclipse.ui.texteditor.AnnotationPreference;
 import org.eclipse.ui.texteditor.DefaultMarkerAnnotationAccess;
 import org.eclipse.ui.texteditor.ITextEditorActionConstants;
@@ -285,6 +291,7 @@ public class EmbeddedEditorFactory {
 				viewerDecorationSupport.setMatchingCharacterPainterPreferenceKeys(BracketMatchingPreferencesInitializer.IS_ACTIVE_KEY,
 						BracketMatchingPreferencesInitializer.COLOR_KEY);
 			}
+			viewerDecorationSupport.setInlineAnnotationColorPreferenceKey(AbstractDecoratedTextEditorPreferenceConstants.EDITOR_INLINE_ANNOTATION_COLOR);
 			viewerDecorationSupport.install(this.preferenceStoreAccess.getPreferenceStore());
 			
 			final XtextDocument document = this.documentProvider.get();
@@ -424,9 +431,21 @@ public class EmbeddedEditorFactory {
 				verticalRuler.addDecorator(rulerColumnCounter++, annotationRulerColumn);
 			}
 			if (verticalRuler != null && Boolean.TRUE.equals(lineNumbers)) {
-				LineNumberRulerColumn lineNumberRulerColumn = new LineNumberRulerColumn();
+				LineNumberRulerColumn lineNumberRulerColumn = new LineNumberRulerColumn() {
+					@Override
+					protected Color getBackground(Display display) {
+						// resolved on each paint, as CSS styling may change the text widget's color later
+						StyledText textWidget = viewer.getTextWidget();
+						if (lineNumbersBackgroundColor == null && textWidget != null && !textWidget.isDisposed()) {
+							return textWidget.getBackground();
+						}
+						return super.getBackground(display);
+					}
+				};
 				if (lineNumbersForegroundColor != null) {
 					lineNumberRulerColumn.setForeground(lineNumbersForegroundColor);
+				} else {
+					followLineNumberColorPreference(viewer, lineNumberRulerColumn);
 				}
 				if (lineNumbersBackgroundColor != null) {
 					lineNumberRulerColumn.setBackground(lineNumbersBackgroundColor);
@@ -456,6 +475,21 @@ public class EmbeddedEditorFactory {
 				}
 			});
 			viewer.getUndoManager().reset();
+		}
+
+		private void followLineNumberColorPreference(XtextSourceViewer viewer, LineNumberRulerColumn column) {
+			String key = AbstractDecoratedTextEditorPreferenceConstants.EDITOR_LINE_NUMBER_RULER_COLOR;
+			IPreferenceStore store = preferenceStoreAccess.getPreferenceStore();
+			ISharedTextColors colors = getSharedColors();
+			column.setForeground(colors.getColor(PreferenceConverter.getColor(store, key)));
+			IPropertyChangeListener listener = event -> {
+				if (key.equals(event.getProperty())) {
+					column.setForeground(colors.getColor(PreferenceConverter.getColor(store, key)));
+					column.redraw();
+				}
+			};
+			store.addPropertyChangeListener(listener);
+			viewer.getControl().addDisposeListener(e -> store.removePropertyChangeListener(listener));
 		}
 
 		protected void updateUndoAction(EmbeddedEditorActions actions) {
