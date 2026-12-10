@@ -83,6 +83,21 @@
 
 					<dependency>
 						<groupId>org.eclipse.xtext</groupId>
+						<artifactId>org.eclipse.xtext</artifactId>
+						<version>${xtext-version}</version>
+					</dependency>
+					<dependency>
+						<groupId>org.eclipse.xtext</groupId>
+						<artifactId>org.eclipse.xtext.util</artifactId>
+						<version>${xtext-version}</version>
+					</dependency>
+					<dependency>
+						<groupId>org.eclipse.xtext</groupId>
+						<artifactId>org.eclipse.xtext.xbase.lib</artifactId>
+						<version>${xtext-version}</version>
+					</dependency>
+					<dependency>
+						<groupId>org.eclipse.xtext</groupId>
 						<artifactId>org.eclipse.xtext.ecore</artifactId>
 						<version>${xtext-version}</version>
 					</dependency>
@@ -101,6 +116,12 @@
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.codegen.ecore.xtext</artifactId>
 						<version>${ecore-xtext-version}</version>
+						<exclusions>
+							<exclusion>
+								<groupId>org.eclipse.xtext</groupId>
+								<artifactId>*</artifactId>
+							</exclusion>
+						</exclusions>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
@@ -131,6 +152,12 @@
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.ecore.xcore</artifactId>
 						<version>${ecore-xcore-version}</version>
+						<exclusions>
+							<exclusion>
+								<groupId>org.eclipse.xtext</groupId>
+								<artifactId>*</artifactId>
+							</exclusion>
+						</exclusions>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>

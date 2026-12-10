@@ -9,6 +9,11 @@
       <pluginGroups/>
       <servers/>
       <mirrors>
+        <mirror>
+          <id>eclipse-maven-central</id>
+          <mirrorOf>central</mirrorOf>
+          <url>https://repo.eclipse.org/content/repositories/maven_central</url>
+        </mirror>
         <!-- ITs must use the Xtext snapshot artifacts built from the current
              sources and installed in the local test repository. Remote
              snapshots may not contain the current sources, so prevent them
