@@ -82,8 +82,8 @@ class ParentProjectDescriptor extends ProjectDescriptor {
 			additionalContent = '''
 				buildscript {
 					repositories {
-						mavenCentral()
 						gradlePluginPortal()
+						mavenCentral()
 					}
 					dependencies {
 						classpath 'org.xtext:xtext-gradle-plugin:«config.xtextVersion.xtextGradlePluginVersion»'
@@ -93,7 +93,6 @@ class ParentProjectDescriptor extends ProjectDescriptor {
 				subprojects {
 					ext.xtextVersion = '«config.xtextVersion»'
 					repositories {
-						mavenCentral()
 						«IF config.xtextVersion.isSnapshot»
 							maven {
 								url = 'https://central.sonatype.com/repository/maven-snapshots'
@@ -102,6 +101,7 @@ class ParentProjectDescriptor extends ProjectDescriptor {
 «««								url = 'https://ci.eclipse.org/xtext/job/xtext/job/<branch>/lastSuccessfulBuild/artifact/build/maven-repository/'
 «««							}
 						«ENDIF»
+						mavenCentral()
 					}
 
 					apply plugin: 'java-library'

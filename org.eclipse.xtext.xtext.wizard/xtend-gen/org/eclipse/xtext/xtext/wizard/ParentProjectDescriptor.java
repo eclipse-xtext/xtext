@@ -128,10 +128,10 @@ public class ParentProjectDescriptor extends ProjectDescriptor {
       _builder.append("repositories {");
       _builder.newLine();
       _builder.append("\t\t");
-      _builder.append("mavenCentral()");
+      _builder.append("gradlePluginPortal()");
       _builder.newLine();
       _builder.append("\t\t");
-      _builder.append("gradlePluginPortal()");
+      _builder.append("mavenCentral()");
       _builder.newLine();
       _builder.append("\t");
       _builder.append("}");
@@ -162,9 +162,6 @@ public class ParentProjectDescriptor extends ProjectDescriptor {
       _builder.append("\t");
       _builder.append("repositories {");
       _builder.newLine();
-      _builder.append("\t\t");
-      _builder.append("mavenCentral()");
-      _builder.newLine();
       {
         boolean _isSnapshot = this.getConfig().getXtextVersion().isSnapshot();
         if (_isSnapshot) {
@@ -180,6 +177,9 @@ public class ParentProjectDescriptor extends ProjectDescriptor {
           _builder.newLine();
         }
       }
+      _builder.append("\t\t");
+      _builder.append("mavenCentral()");
+      _builder.newLine();
       _builder.append("\t");
       _builder.append("}");
       _builder.newLine();
