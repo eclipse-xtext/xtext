@@ -1,7 +1,7 @@
 buildscript {
 	repositories {
-		mavenCentral()
 		gradlePluginPortal()
+		mavenCentral()
 	}
 	dependencies {
 		classpath 'org.xtext:xtext-gradle-plugin:5.0.0'
