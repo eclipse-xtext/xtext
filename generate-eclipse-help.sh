@@ -32,7 +32,6 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
   XTEXT_ROOT="${XTEXT_ROOT:-$SCRIPT_DIR}"
   WEBSITE_ROOT="${XTEXT_WEBSITE_ROOT:-"$XTEXT_ROOT/../xtext-website"}"
 
-  work_root="$(mktemp -d)"
   stage_dir=
   destination=
   destination_backup=
@@ -46,15 +45,13 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
     if [[ -n "$stage_dir" && -e "$stage_dir" ]]; then
       rm -rf "$stage_dir"
     fi
-    rm -rf "$work_root"
   }
   trap cleanup EXIT
 
   generate_help() {
     local module="$1"
     local website="$2"
-    local site_copy
-    local site_output
+    local site_dir="$WEBSITE_ROOT/$website"
     local staged_contents
     local css
     local css_asset
@@ -63,30 +60,19 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
     destination="$XTEXT_ROOT/$module/contents"
     stage_dir="$(mktemp -d "$XTEXT_ROOT/$module/.eclipse-help.XXXXXX")"
     staged_contents="$stage_dir/contents"
-    site_copy="$work_root/$(basename "$website")"
-
-    mkdir -p "$staged_contents" "$site_copy"
-    cp -a "$website/." "$site_copy/"
-    rm -rf "$site_copy/_site"
-    cp "$site_copy/_layouts/documentation-eclipse.html" \
-      "$site_copy/_layouts/documentation.html"
 
     (
-      cd "$site_copy"
-      bundle exec jekyll build
+      cd "$site_dir"
+      npm ci --no-audit --no-fund
+      npm run build:help -- --out "$staged_contents" --xtext-repo "$XTEXT_ROOT"
     )
 
-    site_output="$site_copy/_site/documentation"
-    if [[ ! -d "$site_output" || ! -f "$site_output/index.html" ]]; then
-      echo "Jekyll did not generate the expected documentation output in $site_output." >&2
+    if [[ ! -s "$staged_contents/toc.xml" ]]; then
+      echo "Help generation did not create $staged_contents/toc.xml." >&2
       exit 1
     fi
-    cp -a "$site_output/." "$staged_contents/"
 
     for css in book.css code.css; do
-      if [[ -f "$destination/$css" && ! -e "$staged_contents/$css" ]]; then
-        cp -p "$destination/$css" "$staged_contents/$css"
-      fi
       if [[ -f "$staged_contents/$css" ]]; then
         css_assets="$stage_dir/$css.assets"
         grep -oE "url\\([[:space:]]*['\"]?[^'\")]+['\"]?[[:space:]]*\\)" \
@@ -106,15 +92,6 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
       fi
     done
 
-    (
-      cd "$stage_dir"
-      java -jar "$XTEXT_ROOT/releng/gen_toc.jar" "$site_copy/documentation"
-    )
-    if [[ ! -s "$staged_contents/toc.xml" ]]; then
-      echo "TOC generation did not create $staged_contents/toc.xml." >&2
-      exit 1
-    fi
-
     destination_backup="$stage_dir/previous-contents"
     if [[ -e "$destination" ]]; then
       mv "$destination" "$destination_backup"
@@ -127,8 +104,8 @@ if [[ "${XTEXT_DOCS_IN_CONTAINER:-}" == "1" ]]; then
     destination=
   }
 
-  generate_help org.eclipse.xtext.doc "$WEBSITE_ROOT/xtext-website"
-  generate_help org.eclipse.xtend.doc "$WEBSITE_ROOT/xtend-website"
+  generate_help org.eclipse.xtext.doc xtext-website
+  generate_help org.eclipse.xtend.doc xtend-website
   exit 0
 fi
 
