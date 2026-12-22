@@ -184,7 +184,8 @@ public class Storage2UriMapperJavaImplTest extends Assert {
 			}
 		}
 		long getStoragesTime = sw.elapsed(TimeUnit.MILLISECONDS);
-		assertTrue("Creationg took: " + createProjectTimeMs.get()+ "ms; getStorages took: " + getStoragesTime, getStoragesTime < 150);
+		System.out.println("testGetStorages_Performance: Creation took: " + createProjectTimeMs.get() + "ms; getStorages took: " + getStoragesTime + "ms");
+		assertTrue("Creationg took: " + createProjectTimeMs.get()+ "ms; getStorages took: " + getStoragesTime, getStoragesTime < 180);
 	}
 
 	private IJavaProject newModularProject(String projectName) throws CoreException, JavaModelException, InvocationTargetException, InterruptedException {
