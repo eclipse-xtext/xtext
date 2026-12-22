@@ -79,23 +79,30 @@ public class BuildCancellationTest extends AbstractParticipatingBuilderTest {
 		IJavaProject project = createJavaProject("foo");
 		addNature(project.getProject(), XtextProjectHelper.NATURE_ID);
 		build();
-		cancel(true);
-		IFolder folder = project.getProject().getFolder("src");
-		try {
-			IFile file = folder.getFile("Foo" + F_EXT);
-			file.create(new StringInputStream("object Foo"), true, monitor());
-			ResourcesPlugin.getWorkspace().build(
-					IncrementalProjectBuilder.AUTO_BUILD, monitor());
-		} catch (OperationCanceledException e) {
-			// thrown by a different builder
-			assertNotSame(cancelException, e);
-		}
-		reset();
-		ResourcesPlugin.getWorkspace().build(
-				IncrementalProjectBuilder.AUTO_BUILD, monitor());
-		assertEquals(1, getInvocationCount());
-		assertSame(BuildType.INCREMENTAL, getContext().getBuildType());
-		reset();
+		// without auto build there is no background build job racing with the explicit builds below
+		disableAutobuild(() -> {
+			try {
+				cancel(true);
+				IFolder folder = project.getProject().getFolder("src");
+				try {
+					IFile file = folder.getFile("Foo" + F_EXT);
+					file.create(new StringInputStream("object Foo"), true, monitor());
+					ResourcesPlugin.getWorkspace().build(
+							IncrementalProjectBuilder.AUTO_BUILD, monitor());
+				} catch (OperationCanceledException e) {
+					// thrown by a different builder
+					assertNotSame(cancelException, e);
+				}
+				reset();
+				ResourcesPlugin.getWorkspace().build(
+						IncrementalProjectBuilder.AUTO_BUILD, monitor());
+				assertEquals(1, getInvocationCount());
+				assertSame(BuildType.INCREMENTAL, getContext().getBuildType());
+				reset();
+			} catch (CoreException e) {
+				throw new RuntimeException(e);
+			}
+		});
 	}
 	
 	/**
